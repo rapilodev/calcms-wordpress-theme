@@ -2,12 +2,12 @@
 
 Theme name: **calcms-radio**. It is separate from the `calcms` theme, which only imports the calcms assets.
 
-A lean, standalone WordPress theme for [piradio.de](https://piradio.de) with calcms programme schedule integration. No parent theme required.
+A lean, standalone WordPress theme for radio stations using calcms. No parent theme required.
 
 ## Features
 
 - Card layout with header navigation, live button, search and sidebar
-- Schedule list with day tabs and a highlighted live show
+- Schedule list with a highlighted live show
 - Light and dark mode, following the device setting
 - Responsive down to smartphone width
 - Self-hosted Inter typeface
@@ -27,31 +27,54 @@ mkdir calcms-radio
 tar -xf changes.tar -C calcms-radio
 ```
 
-Activate **calcms-radio** under **Appearance → Themes**, then assign menus, widgets and logo and enter the streams.
+Activate **calcms-radio** under **Appearance → Themes**, then assign menus, widgets and logo and add the audio stream player widgets.
 
 **The calcms schedule pages** are built from a WordPress page and may be cached. Regenerate them after the update, otherwise they keep the old markup.
 
 ## Setup
 
+Everything here is optional. What is not configured does not appear.
+
 | Where | What |
 |---|---|
 | Appearance → Menus | Locations: main menu, header right (e.g. an "English" link), footer |
-| Appearance → Widgets | Sidebar: calendar, upcoming shows, comments, search |
+| Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search |
+| Appearance → Widgets → Angeheftet | Content pinned above the posts on the front page (any blocks) |
 | Appearance → Customize → Site Identity | Logo, and whether to invert it in dark mode (on by default). Without a logo the site title is shown |
-| Appearance → Customize → Audio-Player | Stream players, one per line (see below) |
+| Appearance → Widgets → Audio-Stream-Player | Stream players (see below) |
 
-### Audio players
+### Audio stream player
 
-Zero or more players, one line each. None is configured by default:
+Add the **Audio-Stream-Player** widget under Appearance → Widgets, once per stream. Each has a label and a stream address, and shows a play button with a link to the address. Only one stream plays at a time. Without an `http(s)://` address nothing is shown. Use `https`, as browsers may block `http` audio on an `https` site.
+
+In posts and pages use the shortcode:
 
 ```
-Pi Radio | https://streaming.fueralle.org/fr-bb
-Second stream | https://example.org/stream
+[audio_player url="https://example.org/stream.mp3" label="Listen live"]
 ```
 
-Each line becomes a button in the header, with a link to the stream address next to it. Only one plays at a time. An empty field shows no player. Lines without an `http(s)://` address are ignored. Use `https` addresses, as browsers may block `http` audio on an `https` site.
+Widget areas for players:
 
-Day tabs appear on a page titled **Programm** that contains the calcms list.
+| Area | Position |
+|---|---|
+| Kopf: unter dem Logo | Below the logo |
+| Kopf: ganz rechts | Far right in the header |
+| Seitenleiste | Sidebar |
+| Angeheftet | Above the posts on the front page |
+
+### calcms widgets
+
+| Widget | Element filled by calcms |
+|---|---|
+| calcms: Programmliste | `#calcms_list` |
+| calcms: Sendungssuche | `#calcms_search` (search field and past/upcoming selection; results appear in the schedule list) |
+| calcms: Kalender | `#calcms_calendar` |
+| calcms: Kommende Sendungen | `#calcms_playlist` |
+| calcms: Neue Kommentare | `#calcms_newest_comments` |
+
+The title is optional. Each widget is shown once per page. calcms removes all but the Programmliste on pages whose title is not "Programm". The widgets only define the elements and load nothing themselves; filling them is up to calcms. Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
+
+The day bar above the schedule comes from calcms.
 
 ## Files
 
@@ -59,9 +82,11 @@ Day tabs appear on a page titled **Programm** that contains the calcms list.
 |---|---|
 | `style.css` | Theme header, colours and layout |
 | `functions.php` | Setup, assets, REST restriction |
+| `inc/class-audio-player-widget.php` | Audio stream player widget and shortcode |
+| `inc/class-calcms-widget.php` | Schedule list, calendar, upcoming shows and comments widgets |
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
-| `index.php`, `singular.php`, `404.php`, `comments.php` | Templates |
-| `assets/js/theme.js` | Menu, search, live button, day tabs, calcms styling hook |
+| `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
+| `assets/js/theme.js` | Menu, search, live button, calcms styling hook |
 | `assets/css/programm.css` | Schedule list overrides |
 | `assets/css/widgets.css` | Sidebar widget overrides |
 | `assets/fonts/` | Inter (SIL Open Font License 1.1) |
