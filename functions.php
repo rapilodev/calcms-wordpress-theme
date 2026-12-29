@@ -46,6 +46,7 @@ function calcms_radio_header_widgets() {
 	register_widget( 'Calcms_Radio_Calendar_Widget' );
 	register_widget( 'Calcms_Radio_Playlist_Widget' );
 	register_widget( 'Calcms_Radio_Comments_Widget' );
+	register_widget( 'Calcms_Radio_Now_Widget' );
 }
 add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
 
@@ -110,6 +111,7 @@ function calcms_radio_assets() {
 	wp_enqueue_style( 'calcms-radio', get_stylesheet_uri(), array( 'calcms' ), calcms_radio_version( $dir . '/style.css' ) );
 
 	wp_enqueue_script( 'calcms-player', '/agenda/js/calcms-player.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-player.js' ), true );
+	wp_enqueue_script( 'calcms-widgets', '/agenda/js/calcms-widgets.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-widgets.js' ), true );
 	wp_enqueue_script( 'calcms', '/agenda/js/calcms.js', array(), calcms_radio_version( $root . '/agenda/js/calcms.js' ), true );
 	wp_enqueue_script( 'calcms-cust', '/agenda/js/calcms.cust.js', array( 'calcms' ), calcms_radio_version( $root . '/agenda/js/calcms.cust.js' ), true );
 	// nach calcms.cust.js, weil die Kapseln dort angelegt werden

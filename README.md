@@ -38,7 +38,7 @@ Everything here is optional. What is not configured does not appear.
 | Where | What |
 |---|---|
 | Appearance → Menus | Locations: main menu, header right (e.g. an "English" link), footer |
-| Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search |
+| Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search, running show |
 | Appearance → Widgets → Angeheftet | Content pinned above the posts on the front page (any blocks) |
 | Appearance → Customize → Site Identity | Logo, and whether to invert it in dark mode (on by default). Without a logo the site title is shown |
 | Appearance → Widgets → Audio-Stream-Player | Stream players (see below) |
@@ -64,15 +64,16 @@ Widget areas for players:
 
 ### calcms widgets
 
-| Widget | Element filled by calcms |
+| Widget | Output |
 |---|---|
 | calcms: Programmliste | `#calcms_list` |
 | calcms: Sendungssuche | `#calcms_search` (search field and past/upcoming selection; results appear in the schedule list) |
-| calcms: Kalender | `#calcms_calendar` |
-| calcms: Kommende Sendungen | `#calcms_playlist` |
-| calcms: Neue Kommentare | `#calcms_newest_comments` |
+| calcms: Kalender | `<calcms-calendar>` around `#calcms_calendar` |
+| calcms: Kommende Sendungen | `<calcms-upcoming>` around `#calcms_playlist` |
+| calcms: Neue Kommentare | `<calcms-newest-comments>` around `#calcms_newest_comments` |
+| calcms: Jetzt läuft | `<calcms-now>`, optionally for one studio or project; shown on every page |
 
-The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste widget. The widgets only define the elements and load nothing themselves; filling them is up to calcms. Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
+The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
 
 The day bar above the schedule comes from calcms.
 
@@ -85,7 +86,7 @@ Colours and font of the calcms parts follow the theme through the `--calcms-*` v
 | `style.css` | Theme header, colours and layout |
 | `functions.php` | Setup, assets, REST restriction |
 | `inc/class-audio-player-widget.php` | Audio stream player widget and shortcode |
-| `inc/class-calcms-widget.php` | Schedule list, calendar, upcoming shows and comments widgets |
+| `inc/class-calcms-widget.php` | Schedule list, calendar, upcoming shows, comments and running show widgets |
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
 | `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
 | `assets/js/theme.js` | Menu, search, live button, calcms styling hook |
