@@ -36,8 +36,19 @@ Keeping the folder name `calcms` keeps menu and widget assignments.
 |---|---|
 | Appearance → Menus | Locations: main menu, header right (e.g. an "English" link), footer |
 | Appearance → Widgets | Sidebar: calendar, upcoming shows, comments, search |
-| Appearance → Customize → Site Identity | Logo |
-| `functions.php` | Stream URL (`PIRADIO_STREAM`) |
+| Appearance → Customize → Site Identity | Logo, and whether to invert it in dark mode (on by default). Without a logo the site title is shown |
+| Appearance → Customize → Audio-Player | Stream players, one per line (see below) |
+
+### Audio players
+
+Zero or more players, one line each. None is configured by default:
+
+```
+Pi Radio | https://streaming.fueralle.org/fr-bb
+Second stream | https://example.org/stream
+```
+
+Each line becomes a button in the header; only one plays at a time. An empty field shows no player. Lines without an `http(s)://` address are ignored. Use `https` addresses, as browsers may block `http` audio on an `https` site.
 
 Day tabs appear on a page titled **Programm** that contains the calcms list.
 

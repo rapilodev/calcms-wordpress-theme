@@ -5,7 +5,55 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PIRADIO_STREAM', 'https://streaming.fueralle.org/fr-bb' );
+// Eine Zeile je Player: "Name | URL". Ungültige Zeilen werden übersprungen.
+function piradio_parse_streams( $text ) {
+	$streams = array();
+	foreach ( preg_split( '/\R/', (string) $text ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+		$url   = esc_url_raw( end( $parts ), array( 'http', 'https' ) );
+		if ( '' === $url || ! preg_match( '#^https?://#i', end( $parts ) ) ) {
+			continue;
+		}
+		$label     = count( $parts ) > 1 ? sanitize_text_field( $parts[0] ) : '';
+		$streams[] = array( 'label' => '' !== $label ? $label : 'Live hören', 'url' => $url );
+	}
+	return $streams;
+}
+
+function piradio_streams() {
+	return piradio_parse_streams( get_theme_mod( 'piradio_streams', '' ) );
+}
+
+function piradio_customize( $wp_customize ) {
+	$wp_customize->add_section( 'piradio_player', array( 'title' => 'Audio-Player', 'priority' => 80 ) );
+	$wp_customize->add_setting( 'piradio_streams', array(
+		'default'           => '',
+		'sanitize_callback' => 'sanitize_textarea_field',
+	) );
+	$wp_customize->add_control( 'piradio_streams', array(
+		'section'     => 'piradio_player',
+		'type'        => 'textarea',
+		'label'       => 'Streams',
+		'description' => 'Eine Zeile je Player: Name | https://adresse. Leer lassen, um keinen Player zu zeigen.',
+	) );
+}
+add_action( 'customize_register', 'piradio_customize' );
+
+// Logo: das Bild selbst ist die WordPress-Einstellung unter "Website-Identität"
+function piradio_customize_logo( $wp_customize ) {
+	$wp_customize->add_setting( 'piradio_invert_logo', array(
+		'default'           => true,
+		'sanitize_callback' => 'rest_sanitize_boolean',
+	) );
+	$wp_customize->add_control( 'piradio_invert_logo', array(
+		'section'     => 'title_tagline',
+		'type'        => 'checkbox',
+		'priority'    => 9,
+		'label'       => 'Logo im Nachtmodus invertieren',
+		'description' => 'Für schwarze Logos auf weißem Grund. Bei farbigen Logos ausschalten.',
+	) );
+}
+add_action( 'customize_register', 'piradio_customize_logo' );
 
 function piradio_setup() {
 	add_theme_support( 'title-tag' );
@@ -66,6 +114,9 @@ add_action( 'wp_enqueue_scripts', 'piradio_assets' );
 add_filter( 'body_class', function ( $classes ) {
 	if ( is_active_sidebar( 'sidebar-1' ) ) {
 		$classes[] = 'has-sidebar';
+	}
+	if ( get_theme_mod( 'piradio_invert_logo', true ) ) {
+		$classes[] = 'invert-logo';
 	}
 	return $classes;
 } );

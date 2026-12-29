@@ -13,29 +13,38 @@
 	toggle(document.querySelector('.menu-toggle'), document.getElementById('site-navigation'));
 	toggle(document.querySelector('.search-toggle'), document.getElementById('header-search'));
 
-	// Live-Knopf: spielt den Stream in der Seite; ohne JavaScript bleibt es ein Link
-	var live = document.querySelector('.live-button');
-	if (live) {
-		var audio = null;
-		var label = live.textContent;
-		var set = function (playing) {
-			live.setAttribute('aria-pressed', String(playing));
-			live.textContent = playing ? 'Pause' : label;
-		};
-		live.addEventListener('click', function (event) {
-			event.preventDefault();
-			if (audio) {           // neu verbinden statt pausieren, damit es wirklich live bleibt
-				audio.pause();
-				audio.removeAttribute('src');
-				audio = null;
-				set(false);
-				return;
-			}
-			audio = new Audio(live.href);
-			audio.addEventListener('error', function () { window.location = live.href; });
-			audio.play().then(function () { set(true); }, function () { window.location = live.href; });
-		});
+	// Live-Knöpfe: spielen den Stream in der Seite, immer nur einen; ohne JavaScript bleiben es Links
+	var current = null; // { audio, button, label }
+	function stop() {
+		if (!current) return;
+		var old = current;
+		current = null;
+		old.audio.pause();
+		old.audio.removeAttribute('src'); // beim nächsten Start neu verbinden, damit es live bleibt
+		old.button.setAttribute('aria-pressed', 'false');
+		old.button.textContent = old.label;
 	}
+	function start(button) {
+		var audio = new Audio(button.href);
+		var mine = { audio: audio, button: button, label: button.textContent };
+		// Fehler eines schon gestoppten Players ignorieren
+		var fail = function () { if (current === mine) window.location = button.href; };
+		current = mine;
+		audio.addEventListener('error', fail);
+		audio.play().then(function () {
+			if (current !== mine) return;
+			button.setAttribute('aria-pressed', 'true');
+			button.textContent = 'Pause';
+		}, fail);
+	}
+	document.querySelectorAll('.live-button').forEach(function (button) {
+		button.addEventListener('click', function (event) {
+			event.preventDefault();
+			var wasActive = current && current.button === button;
+			stop();
+			if (!wasActive) start(button);
+		});
+	});
 
 	// Tagesleiste über dem Programmplan (nur auf der Tagesübersicht)
 	function dayTabs() {

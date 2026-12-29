@@ -26,7 +26,14 @@
 			</nav>
 		<?php endif; ?>
 
-		<a class="live-button" href="<?php echo esc_url( PIRADIO_STREAM ); ?>" role="button" aria-pressed="false">Live hören</a>
+		<?php $streams = piradio_streams(); ?>
+		<?php if ( $streams ) : ?>
+			<div class="live-players">
+				<?php foreach ( $streams as $stream ) : ?>
+					<a class="live-button" href="<?php echo esc_url( $stream['url'] ); ?>" role="button" aria-pressed="false"><?php echo esc_html( $stream['label'] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 
 		<?php if ( has_nav_menu( 'extra' ) ) : ?>
 			<nav class="extra-navigation" aria-label="Weitere Links">

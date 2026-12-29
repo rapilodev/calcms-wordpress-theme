@@ -3,7 +3,7 @@ Theme Name:        calcms
 Theme URI:         https://piradio.de/
 Description:       Eigenständiges, schlankes Theme für Pi Radio mit calcms-Programmplan.
 Author:            Milan Chrobok
-Version:           2.0.0
+Version:           2.2.0
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -54,7 +54,7 @@ Text Domain:       calcms
         --link: #c4b5fd;
         --shadow: none;
     }
-    .custom-logo { filter: invert(1); mix-blend-mode: screen; }
+    .invert-logo .custom-logo { filter: invert(1); mix-blend-mode: screen; }
 }
 
 /* ---------- Grundlagen ---------- */
@@ -157,6 +157,9 @@ button, input[type="submit"] {
 .main-navigation li:hover > .sub-menu,
 .main-navigation li:focus-within > .sub-menu { display: flex; }
 
+.live-players { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* ab zwei Playern eine eigene Zeile */
+.live-players:has(.live-button + .live-button) { order: 4; flex-basis: 100%; justify-content: flex-end; }
 .live-button {
     display: inline-flex;
     align-items: center;
@@ -266,6 +269,7 @@ calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
     .live-button { padding: .4rem .6rem; font-size: .75rem; }
+    .live-players:has(.live-button + .live-button) { justify-content: flex-start; }
     .custom-logo { max-height: 32px; }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }
