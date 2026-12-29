@@ -114,8 +114,9 @@ function calcms_radio_assets() {
 	wp_enqueue_script( 'calcms-widgets', '/agenda/js/calcms-widgets.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-widgets.js' ), true );
 	wp_enqueue_script( 'calcms', '/agenda/js/calcms.js', array(), calcms_radio_version( $root . '/agenda/js/calcms.js' ), true );
 	wp_enqueue_script( 'calcms-cust', '/agenda/js/calcms.cust.js', array( 'calcms' ), calcms_radio_version( $root . '/agenda/js/calcms.cust.js' ), true );
+	wp_enqueue_script( 'calcms-schedule', '/agenda/js/calcms-schedule.js', array( 'calcms-cust', 'calcms-widgets' ), calcms_radio_version( $root . '/agenda/js/calcms-schedule.js' ), true );
 	// nach calcms.cust.js, weil die Kapseln dort angelegt werden
-	wp_enqueue_script( 'calcms-radio', $uri . '/assets/js/theme.js', array( 'calcms-cust' ), calcms_radio_version( $dir . '/assets/js/theme.js' ), true );
+	wp_enqueue_script( 'calcms-radio', $uri . '/assets/js/theme.js', array( 'calcms-schedule' ), calcms_radio_version( $dir . '/assets/js/theme.js' ), true );
 	wp_localize_script( 'calcms-radio', 'calcmsRadio', array(
 		'listCss'   => $uri . '/assets/css/programm.css?ver=' . calcms_radio_version( $dir . '/assets/css/programm.css' ),
 		'widgetCss' => $uri . '/assets/css/widgets.css?ver=' . calcms_radio_version( $dir . '/assets/css/widgets.css' ),

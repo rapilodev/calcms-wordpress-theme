@@ -66,14 +66,14 @@ Widget areas for players:
 
 | Widget | Output |
 |---|---|
-| calcms: Programmliste | `#calcms_list` |
-| calcms: Sendungssuche | `#calcms_search` (search field and past/upcoming selection; results appear in the schedule list) |
+| calcms: Programmliste | `<calcms-schedule>` around `#calcms_list`; tick **Sendungen auf dieser Seite öffnen** to keep visitors on the page (off by default, links then lead to `/programm/`) |
+| calcms: Sendungssuche | `<calcms-search>` around `#calcms_search` (search field and past/upcoming selection; results appear in the schedule list) |
 | calcms: Kalender | `<calcms-calendar>` around `#calcms_calendar` |
 | calcms: Kommende Sendungen | `<calcms-upcoming>` around `#calcms_playlist` |
 | calcms: Neue Kommentare | `<calcms-newest-comments>` around `#calcms_newest_comments` |
 | calcms: Jetzt läuft | `<calcms-now>`, optionally for one studio or project; shown on every page |
 
-The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
+The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`, `calcms-schedule.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
 
 The day bar above the schedule comes from calcms.
 

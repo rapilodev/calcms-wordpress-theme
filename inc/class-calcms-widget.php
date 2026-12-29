@@ -42,7 +42,7 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 		}
 		// mit Baustein aus calcms-widgets.js; ohne ihn füllen die älteren Skripte den Platzhalter
 		$tag = $this->tag;
-		echo '<div class="calcms-widget">' . ( $tag ? '<' . $tag . '>' : '' );
+		echo '<div class="calcms-widget">' . ( $tag ? '<' . $tag . $this->attributes( $instance ) . '>' : '' );
 		printf( '<div id="%s">', esc_attr( $this->element_id ) );
 		$this->content();
 		echo '</div>' . ( $tag ? '</' . $tag . '>' : '' ) . '</div>';
@@ -51,6 +51,10 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 
 	protected function content() {
 		echo 'Bitte warten…';
+	}
+
+	protected function attributes( $instance ) {
+		return '';
 	}
 
 	public function form( $instance ) {
@@ -92,12 +96,35 @@ class Calcms_Radio_Comments_Widget extends Calcms_Radio_Calcms_Widget {
 }
 
 class Calcms_Radio_List_Widget extends Calcms_Radio_Calcms_Widget {
+	protected $tag = 'calcms-schedule';
+
+	// Tagesleiste auf der Programmseite; "dynamic" nur, wenn angehakt
+	protected function attributes( $instance ) {
+		return ( calcms_radio_is_schedule() ? ' days' : '' ) . ( empty( $instance['dynamic'] ) ? '' : ' dynamic' );
+	}
+
+	public function form( $instance ) {
+		parent::form( $instance );
+		printf(
+			'<p><input class="checkbox" id="%1$s" name="%2$s" type="checkbox" value="1"%3$s> <label for="%1$s">Sendungen auf dieser Seite öffnen</label></p>',
+			esc_attr( $this->get_field_id( 'dynamic' ) ),
+			esc_attr( $this->get_field_name( 'dynamic' ) ),
+			checked( ! empty( $instance['dynamic'] ), true, false )
+		);
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return parent::update( $new_instance, $old_instance ) + array( 'dynamic' => empty( $new_instance['dynamic'] ) ? 0 : 1 );
+	}
+
 	public function __construct() {
 		parent::__construct( 'calcms_list', 'Programmliste', 'Die Sendungen des Tages.' );
 	}
 }
 
 class Calcms_Radio_Search_Widget extends Calcms_Radio_Calcms_Widget {
+	protected $tag = 'calcms-search';
+
 	public function __construct() {
 		parent::__construct( 'calcms_search', 'Sendungssuche', 'Suche nach Sendungen; die Treffer erscheinen in der Programmliste.' );
 	}
