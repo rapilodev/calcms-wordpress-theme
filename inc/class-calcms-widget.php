@@ -1,7 +1,7 @@
 <?php
 /**
  * Widgets für calcms: Programmliste, Kalender, kommende Sendungen, neue Kommentare, Sendungssuche.
- * Sie geben nur den Platzhalter aus, den die calcms-Skripte füllen.
+ * Sie geben nur das Tag des Bausteins aus, den die calcms-Skripte füllen.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,8 +13,9 @@ function calcms_radio_is_schedule() {
 
 abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 
-	// ID, die calcms erwartet; darf je Seite nur einmal vorkommen
+	// Kennung des Widgets und ID, die calcms dem Baustein gibt; je Seite nur einmal
 	protected $element_id;
+	// Tag des Bausteins
 	protected $tag = '';
 	private static $used = array();
 
@@ -40,17 +41,11 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 		if ( ! empty( $instance['title'] ) ) {
 			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
-		// mit Baustein aus calcms-widgets.js; ohne ihn füllen die älteren Skripte den Platzhalter
-		$tag = $this->tag;
-		echo '<div class="calcms-widget">' . ( $tag ? '<' . $tag . $this->attributes( $instance ) . '>' : '' );
-		printf( '<div id="%s">', esc_attr( $this->element_id ) );
-		$this->content();
-		echo '</div>' . ( $tag ? '</' . $tag . '>' : '' ) . '</div>';
-		echo $args['after_widget'];
-	}
-
-	protected function content() {
+		// nur das Tag des Bausteins; calcms füllt es, der Text steht bis dahin
+		printf( '<div class="calcms-widget"><%s compact%s>', $this->tag, $this->attributes( $instance ) );
 		echo 'Bitte warten…';
+		printf( '</%s></div>', $this->tag );
+		echo $args['after_widget'];
 	}
 
 	protected function attributes( $instance ) {
@@ -98,9 +93,9 @@ class Calcms_Radio_Comments_Widget extends Calcms_Radio_Calcms_Widget {
 class Calcms_Radio_List_Widget extends Calcms_Radio_Calcms_Widget {
 	protected $tag = 'calcms-schedule';
 
-	// Tagesleiste auf der Programmseite; "dynamic" nur, wenn angehakt
+	// Tagesleiste auf der Programmseite; "dynamic" nur, wenn angehakt; "Jetzt" und Player hat der Seitenkopf
 	protected function attributes( $instance ) {
-		return ( calcms_radio_is_schedule() ? ' days' : '' ) . ( empty( $instance['dynamic'] ) ? '' : ' dynamic' );
+		return ' noheader' . ( calcms_radio_is_schedule() ? ' days' : '' ) . ( empty( $instance['dynamic'] ) ? '' : ' dynamic' );
 	}
 
 	public function form( $instance ) {
@@ -129,15 +124,9 @@ class Calcms_Radio_Search_Widget extends Calcms_Radio_Calcms_Widget {
 		parent::__construct( 'calcms_search', 'Sendungssuche', 'Suche nach Sendungen; die Treffer erscheinen in der Programmliste.' );
 	}
 
-	// Markup, wie calcms es erwartet
-	protected function content() {
-		?>
-		<input id="calcms_search_field" name="search" value="" placeholder="&#128269; Suche" aria-label="Search" oninput="calcms.selectSearchEventListener();return false;">
-		<select id="calcms_archive" name="calcms_archive" onchange="calcms.selectSearchEventListener();return false;">
-			<option value="1">vergangene</option>
-			<option value="0" selected="selected">zukünftige</option>
-		</select>
-		<?php
+	// sucht beim Tippen, mit Auswahl vergangene/zukünftige
+	protected function attributes( $instance ) {
+		return ' live';
 	}
 }
 

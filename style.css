@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.7
+Version:           1.7.8
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -48,6 +48,7 @@ Text Domain:       calcms-radio
     --calcms-text: var(--text);
     --calcms-muted: var(--muted);
     --calcms-line: var(--line);
+    --calcms-soft: var(--soft);
     --calcms-link: var(--link);
     --calcms-accent: var(--accent);
     --calcms-accent-text: var(--accent-text);
@@ -226,7 +227,6 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 
 .widget { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .widget:last-child { border-bottom: 0; }
-.sidebar div[id^="calcms_"] { background: none; } /* calcms färbt nachts auch die Kapsel selbst */
 .widget-title { margin: 0 0 .75rem; font-size: .8rem; text-transform: uppercase; }
 .widget ul { margin: 0; padding: 0; list-style: none; }
 .widget p { margin: 0 0 .75rem; }
@@ -242,11 +242,6 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .comment-list, .comment-list .children { padding-left: 0; list-style: none; }
 .comment-list .children { padding-left: 1.25rem; }
 .comment-body { padding: .75rem 0; border-bottom: 1px solid var(--line); }
-
-/* ---------- Programmplan ---------- */
-/* Rahmen kommt aus der Kapsel, nicht zusätzlich vom Element außen herum */
-body div#calcms_calendar { border: 0; padding: 0; background: none; }
-calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf */
 
 /* ---------- Fuß ---------- */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }

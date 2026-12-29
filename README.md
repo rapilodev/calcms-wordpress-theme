@@ -64,13 +64,15 @@ Widget areas for players:
 
 ### calcms widgets
 
+The theme contains no CSS for the inside of calcms components: it sets the `--calcms-*` variables and uses the compact layout (`compact`). It needs calcms with `calcms-widgets.js` and `calcms-schedule.js`.
+
 | Widget | Output |
 |---|---|
-| calcms: Programmliste | `<calcms-schedule>` around `#calcms_list`; tick **Sendungen auf dieser Seite öffnen** to keep visitors on the page (off by default, links then lead to `/programm/`) |
-| calcms: Sendungssuche | `<calcms-search>` around `#calcms_search` (search field and past/upcoming selection; results appear in the schedule list) |
-| calcms: Kalender | `<calcms-calendar>` around `#calcms_calendar` |
-| calcms: Kommende Sendungen | `<calcms-upcoming>` around `#calcms_playlist` |
-| calcms: Neue Kommentare | `<calcms-newest-comments>` around `#calcms_newest_comments` |
+| calcms: Programmliste | `<calcms-schedule>`; tick **Sendungen auf dieser Seite öffnen** to keep visitors on the page (off by default, links then lead to `/programm/`) |
+| calcms: Sendungssuche | `<calcms-search>` (search field and past/upcoming selection; results appear in the schedule list) |
+| calcms: Kalender | `<calcms-calendar>` |
+| calcms: Kommende Sendungen | `<calcms-upcoming>` |
+| calcms: Neue Kommentare | `<calcms-newest-comments>` |
 | calcms: Jetzt läuft | `<calcms-now>`, optionally for one studio or project; shown on every page |
 
 The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`, `calcms-schedule.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
@@ -90,8 +92,6 @@ Colours and font of the calcms parts follow the theme through the `--calcms-*` v
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
 | `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
 | `assets/js/theme.js` | Menu, search, live button, calcms styling hook |
-| `assets/css/programm.css` | Schedule list overrides |
-| `assets/css/widgets.css` | Sidebar widget overrides |
 | `assets/fonts/` | Inter (SIL Open Font License 1.1) |
 
 calcms renders its parts inside Shadow DOM, so `theme.js` attaches the two override stylesheets there.
