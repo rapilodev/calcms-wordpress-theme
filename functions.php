@@ -126,6 +126,8 @@ function calcms_radio_assets() {
 add_action( 'wp_enqueue_scripts', 'calcms_radio_assets' );
 
 add_filter( 'body_class', function ( $classes ) {
+	// eine Programmliste im Seiteninhalt erscheint erst in der schmalen Darstellung (calcms.css)
+	$classes[] = 'calcms-compact';
 	if ( is_active_sidebar( 'sidebar-1' ) ) {
 		$classes[] = 'has-sidebar';
 	}
