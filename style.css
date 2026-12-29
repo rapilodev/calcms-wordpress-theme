@@ -332,3 +332,6 @@ button:focus-visible {
     .entry-content figure img:hover { transform: scale(1.02); }
 }
 
+body:not(.custom-background-image)::before,
+body:not(.custom-background-image)::after { display: none; }
+
