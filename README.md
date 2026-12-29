@@ -6,7 +6,7 @@ A lean, standalone WordPress theme for radio stations using calcms. No parent th
 
 ## Features
 
-- Card layout with header navigation, live button, search and sidebar
+- Card layout with header navigation, stream players, search and sidebar
 - Schedule list with a highlighted live show
 - Light and dark mode, following the device setting
 - Responsive down to smartphone width
@@ -15,16 +15,16 @@ A lean, standalone WordPress theme for radio stations using calcms. No parent th
 ## Requirements
 
 - WordPress 6.4+, PHP 7.4+
-- calcms on the same domain (`/agenda/css/calcms.css`, `/agenda/js/calcms.js`, `/agenda/js/calcms.cust.js`)
+- calcms on the same domain: `/agenda/css/calcms.css` and, in `/agenda/js/`, `calcms-player.js`, `calcms-widgets.js`, `calcms.js`, `calcms.cust.js`, `calcms-schedule.js`
+
+How the components, their attributes and the aggregation work: [Putting the programme into a website](../docs/integration.md).
 
 ## Installation
 
-Extract into a new theme folder. The existing `calcms` theme stays untouched.
+Copy the directory `calcms-wordpress-theme` of the calcms project to a new theme folder. The existing `calcms` theme stays untouched.
 
 ```bash
-cd wp-content/themes
-mkdir calcms-radio
-tar -xf changes.tar -C calcms-radio
+cp -r calcms-wordpress-theme /path/to/wordpress/wp-content/themes/calcms-radio
 ```
 
 Activate **calcms-radio** under **Appearance → Themes**, then assign menus, widgets and logo and add the audio stream player widgets.
@@ -91,10 +91,8 @@ Colours and font of the calcms parts follow the theme through the `--calcms-*` v
 | `inc/class-calcms-widget.php` | Schedule list, calendar, upcoming shows, comments and running show widgets |
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
 | `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
-| `assets/js/theme.js` | Menu, search, live button, calcms styling hook |
+| `assets/js/theme.js` | Menu and search toggle |
 | `assets/fonts/` | Inter (SIL Open Font License 1.1) |
-
-calcms renders its parts inside Shadow DOM, so `theme.js` attaches the two override stylesheets there.
 
 ## REST API
 
