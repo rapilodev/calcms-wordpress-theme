@@ -9,7 +9,7 @@
 - License: GNU GPL v3 or later.
 
 ## Theme
-- Standalone WordPress theme (folder `calcms`). No parent theme.
+- Standalone WordPress theme (folder and name `calcms-radio`; `calcms` is a different theme that only imports the calcms assets). No parent theme.
 - Never edit calcms files under `/agenda/`. Restyle calcms only in `assets/css/programm.css` and `assets/css/widgets.css`.
 - Keep the markup calcms relies on: `header.entry-header h1` (title "Programm"), `.entry-content`, sidebar widgets as `section > div > #calcms_*`, widget area id `sidebar-1`. Do not use the class `site-info` (calcms removes it).
 - Support light and dark mode through the CSS variables in `style.css`.

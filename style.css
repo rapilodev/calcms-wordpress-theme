@@ -1,18 +1,18 @@
 /*
-Theme Name:        calcms
+Theme Name:        calcms-radio
 Theme URI:         https://piradio.de/
-Description:       Eigenständiges, schlankes Theme für Pi Radio mit calcms-Programmplan.
+Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Playern.
 Author:            Milan Chrobok
-Version:           2.2.0
+Version:           1.0.0
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
-Text Domain:       calcms
+Text Domain:       calcms-radio
 */
 
 @font-face {
-    font-family: 'piradio-inter';
+    font-family: 'calcms-radio-inter';
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
@@ -20,7 +20,7 @@ Text Domain:       calcms
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
-    font-family: 'piradio-inter';
+    font-family: 'calcms-radio-inter';
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
@@ -63,7 +63,7 @@ body {
     margin: 0;
     background: var(--page);
     color: var(--text);
-    font: 1rem/1.55 'piradio-inter', system-ui, sans-serif;
+    font: 1rem/1.55 'calcms-radio-inter', system-ui, sans-serif;
 }
 img, video, iframe { max-width: 100%; }
 img { height: auto; }
@@ -159,7 +159,11 @@ button, input[type="submit"] {
 
 .live-players { display: flex; flex-wrap: wrap; gap: .5rem; }
 /* ab zwei Playern eine eigene Zeile */
-.live-players:has(.live-button + .live-button) { order: 4; flex-basis: 100%; justify-content: flex-end; }
+.live-players:has(.live-player + .live-player) { order: 4; flex-basis: 100%; justify-content: flex-end; }
+.live-player { display: inline-flex; align-items: stretch; gap: 1px; }
+.live-player .live-button { border-radius: 6px 0 0 6px; }
+.stream-link { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: 0 6px 6px 0; background: var(--accent); color: var(--accent-text); }
+.stream-link:hover { filter: brightness(1.12); }
 .live-button {
     display: inline-flex;
     align-items: center;
@@ -269,7 +273,7 @@ calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
     .live-button { padding: .4rem .6rem; font-size: .75rem; }
-    .live-players:has(.live-button + .live-button) { justify-content: flex-start; }
+    .live-players:has(.live-player + .live-player) { justify-content: flex-start; }
     .custom-logo { max-height: 32px; }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }

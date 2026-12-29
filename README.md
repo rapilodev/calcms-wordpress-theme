@@ -1,5 +1,7 @@
 # calcms-wordpress-theme
 
+Theme name: **calcms-radio**. It is separate from the `calcms` theme, which only imports the calcms assets.
+
 A lean, standalone WordPress theme for [piradio.de](https://piradio.de) with calcms programme schedule integration. No parent theme required.
 
 ## Features
@@ -17,16 +19,15 @@ A lean, standalone WordPress theme for [piradio.de](https://piradio.de) with cal
 
 ## Installation
 
-Back up the old theme folder, then extract into it:
+Extract into a new theme folder. The existing `calcms` theme stays untouched.
 
 ```bash
 cd wp-content/themes
-cp -a calcms ~/calcms.bak
-tar -xf changes.tar -C calcms
-rm -f calcms/code.txt
+mkdir calcms-radio
+tar -xf changes.tar -C calcms-radio
 ```
 
-Keeping the folder name `calcms` keeps menu and widget assignments.
+Activate **calcms-radio** under **Appearance → Themes**, then assign menus, widgets and logo and enter the streams.
 
 **The calcms schedule pages** are built from a WordPress page and may be cached. Regenerate them after the update, otherwise they keep the old markup.
 
@@ -48,7 +49,7 @@ Pi Radio | https://streaming.fueralle.org/fr-bb
 Second stream | https://example.org/stream
 ```
 
-Each line becomes a button in the header; only one plays at a time. An empty field shows no player. Lines without an `http(s)://` address are ignored. Use `https` addresses, as browsers may block `http` audio on an `https` site.
+Each line becomes a button in the header, with a link to the stream address next to it. Only one plays at a time. An empty field shows no player. Lines without an `http(s)://` address are ignored. Use `https` addresses, as browsers may block `http` audio on an `https` site.
 
 Day tabs appear on a page titled **Programm** that contains the calcms list.
 

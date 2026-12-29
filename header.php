@@ -26,11 +26,17 @@
 			</nav>
 		<?php endif; ?>
 
-		<?php $streams = piradio_streams(); ?>
+		<?php $streams = calcms_radio_streams(); ?>
 		<?php if ( $streams ) : ?>
 			<div class="live-players">
 				<?php foreach ( $streams as $stream ) : ?>
-					<a class="live-button" href="<?php echo esc_url( $stream['url'] ); ?>" role="button" aria-pressed="false"><?php echo esc_html( $stream['label'] ); ?></a>
+					<span class="live-player">
+						<a class="live-button" href="<?php echo esc_url( $stream['url'] ); ?>" role="button" aria-pressed="false"><?php echo esc_html( $stream['label'] ); ?></a>
+						<a class="stream-link" href="<?php echo esc_url( $stream['url'] ); ?>" target="_blank" rel="noopener" title="<?php echo esc_attr( $stream['url'] ); ?>">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+							<span class="screen-reader-text">Stream-Adresse: <?php echo esc_html( $stream['label'] ); ?></span>
+						</a>
+					</span>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>

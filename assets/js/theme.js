@@ -88,10 +88,10 @@
 		host.shadowRoot.append(link);
 	}
 	function styleCapsules() {
-		if (!window.piradio) return;
-		styleCapsule('calcms_list', window.piradio.listCss);
+		if (!window.calcmsRadio) return;
+		styleCapsule('calcms_list', window.calcmsRadio.listCss);
 		['calcms_calendar', 'calcms_newest_comments', 'calcms_search', 'calcms_playlist', 'coming_shows'].forEach(function (id) {
-			styleCapsule(id, window.piradio.widgetCss);
+			styleCapsule(id, window.calcmsRadio.widgetCss);
 		});
 	}
 
