@@ -1,0 +1,36 @@
+/* Wird in die Kapseln (Shadow DOM) der calcms-Seitenleiste eingehängt */
+:host > div { font-family: 'piradio-inter', system-ui, sans-serif !important; font-size: .85rem !important; padding: 0 !important; background: none !important; color: var(--text) !important; }
+:host a { color: var(--link) !important; }
+
+:host > #calcms_calendar {
+    --cal-bg: var(--bg);
+    --cal-text: var(--text);
+    --cal-line: var(--line);
+    --cal-head-bg: var(--bg);
+    --cal-head-text: var(--text);
+    --cal-head-hover: var(--soft);
+    --cal-arrow: var(--text);
+    --cal-weekday-bg: var(--bg);
+    --cal-weekday: var(--muted);
+    --cal-day: var(--text);
+    --cal-other: var(--muted);
+    --cal-selected: var(--bg);
+    --cal-hover: var(--accent);
+    --cal-today: var(--accent);
+    --cal-today-text: #fff;
+    border: 1px solid var(--line);
+    padding: .25rem !important;
+    background: var(--bg) !important;
+}
+:host > #calcms_calendar a { color: inherit !important; }
+:host > #calcms_calendar td.calcms_today a { color: #fff !important; }
+:host > #calcms_calendar thead th:not(.first):not(.last) a { text-transform: uppercase; font-weight: 600; }
+
+#calcms_newest_comments a { display: block; margin-bottom: .75rem; }
+#calcms_newest_comments .content { color: var(--muted); }
+
+#calcms_search input, #calcms_search select {
+    width: 100% !important; margin: 0 0 .5rem !important; padding: .45rem .7rem !important;
+    border: 1px solid var(--line) !important; border-radius: 6px !important;
+    background: var(--bg) !important; color: var(--text) !important; font: inherit !important;
+}

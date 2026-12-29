@@ -1,0 +1,389 @@
+./functions.php
+=== DATEI: ./functions.php ===
+<?php
+// Dateidatum als Version: Browser laden nach jeder Änderung neu
+function piradio_version( $file ) {
+    return file_exists( $file ) ? filemtime( $file ) : null;
+}
+
+function my_theme_enqueue_styles() {
+    $root = $_SERVER['DOCUMENT_ROOT'];
+
+    // Reihenfolge: Twenty Sixteen -> calcms.css -> style.css (lädt Twenty Sixteen selbst)
+    wp_enqueue_style( 'twentysixteen', get_template_directory_uri() . '/style.css', array(),
+        wp_get_theme( 'twentysixteen' )->get( 'Version' ) );
+    wp_enqueue_style( 'child-style', '/agenda/css/calcms.css', array( 'twentysixteen' ),
+        piradio_version( $root . '/agenda/css/calcms.css' ) );
+
+    foreach ( array( 'calcms' => 'calcms.js', 'calcms-cust' => 'calcms.cust.js' ) as $handle => $js ) {
+        wp_enqueue_script( $handle, '/agenda/js/' . $js, array(),
+            piradio_version( $root . '/agenda/js/' . $js ), true );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles' );
+
+// style.css bekommt ebenfalls das Dateidatum als Version
+add_filter( 'style_loader_src', function( $src, $handle ) {
+    if ( 'twentysixteen-style' === $handle ) {
+        $src = add_query_arg( 'ver', piradio_version( get_stylesheet_directory() . '/style.css' ), $src );
+    }
+    return $src;
+}, 10, 2 );
+
+// REST-API nur für Angemeldete
+add_filter( 'rest_authentication_errors', function( $result ) {
+    if ( ! empty( $result ) ) {
+        return $result;
+    }
+    if ( ! is_user_logged_in() ) {
+        return new WP_Error( '401', 'not allowed.', array( 'status' => 401 ) );
+    }
+    return $result;
+});
+
+?>
+
+
+
+./code.txt
+=== DATEI: ./code.txt ===
+
+
+./style.css
+=== DATEI: ./style.css ===
+/*
+ Theme Name:   calcms
+ Theme URI:    http://piradio.de/calcms
+ Description:  calcms (Twenty Sixteen Child)
+ Author:       Milan Chrobok
+ Author URI:   http://example.com
+ Template:     twentysixteen
+ Version:      1.0.1
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Tags:         light, dark, two-columns, right-sidebar, responsive-layout, accessibility-ready
+ Text Domain:  twenty-sixteen-child
+*/
+
+/* ==========================================================================
+   piradio.de – Zusätzliches CSS (Design → Customizer → Zusätzliches CSS)
+   ========================================================================== */
+
+/* 1. Schrift: Inter kommt als 'calcms-inter' vom eigenen Server
+      (@font-face steht in /agenda/css/calcms.css), kein Google Fonts nötig */
+
+/* 2. Farben: hell als Standard, dunkel überschreibt nur die Variablen */
+:root {
+    color-scheme: light dark;
+    --bg: #fff;
+    --text: #1a1a1a;
+    --link: #0068ad;
+    --line: #ddd;
+    --card: #f4f4f4;
+    --muted: #666;
+    --font: 'calcms-inter', system-ui, sans-serif;
+}
+
+/* Nachtfarben: schwarzer Hintergrund, lila Links */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121214;
+        --text: #e4e4e7;
+        --muted: #8e8e99;
+        --link: #c4b5fd;
+        --line: #26262b;
+        --card: #1c1c20;
+    }
+
+    /* invertiertes Logo: der schwarze Kasten verschwindet durch "screen" */
+    img.custom-logo { filter: invert(1); mix-blend-mode: screen; }
+}
+
+/* 3. Grundlayout */
+html,
+body,
+body.custom-background {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+}
+
+body,
+button,
+input,
+select,
+textarea,
+h1, h2, h3, h4, h5, h6,
+.site-title,
+.site-description,
+.entry-title,
+.page-title,
+.main-navigation,
+.post-navigation,
+.pagination,
+.widget,
+.widget .widget-title,
+.wp-caption-text {
+    font-family: var(--font);
+}
+
+/* !important nötig: der Slogan-Beitrag setzt "Open Sans" selbst mit !important */
+.entry-content .flex-cols { font-family: var(--font) !important; }
+
+body,
+button,
+input,
+select,
+textarea {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+.entry-title a,
+.widget,
+.widget-title,
+.main-navigation a,
+blockquote {
+    color: var(--text);
+}
+
+a,
+.entry-content a,
+.textwidget a {
+    color: var(--link);
+    text-decoration: none;
+    box-shadow: none;
+}
+
+a:hover,
+a:focus-visible { text-decoration: underline; }
+
+.entry-title a { color: var(--text); }
+
+/* Rahmen und Flächen des Themes an die Farben anpassen */
+.site {
+    margin: 0;
+    background-color: var(--bg);
+}
+
+.main-navigation ul,
+.main-navigation li,
+.widget,
+.pagination,
+.pagination::before,
+.pagination::after,
+blockquote {
+    border-color: var(--line);
+}
+
+.main-navigation ul ul,
+.main-navigation ul ul li {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+.main-navigation ul ul::before,
+.main-navigation ul ul::after { display: none; }
+
+.menu-toggle {
+    color: var(--text);
+    border-color: var(--line);
+    background: transparent;
+}
+
+/* 4. Abstände und Überschriften */
+.site-inner { max-width: 1320px; }
+.site-header { padding: 1rem 4.5455%; }
+.site-content { padding: 0 4.5455%; }
+.site-main { margin-bottom: 1.5rem; }
+.site-main > article { margin-bottom: 2rem; }
+
+.entry-header,
+.entry-content,
+.entry-summary,
+.post-thumbnail { margin-left: 0; margin-right: 0; }
+
+/* Twenty Sixteen rückt Beiträge sonst nach rechts ein (schmale Spalte) */
+.entry-content,
+body:not(.search-results) article:not(.type-page) .entry-content {
+    float: none;
+    width: 100%;
+}
+
+.wp-caption .wp-caption-text { color: var(--muted); }
+
+.entry-title,
+.site-main > article h2.entry-title {
+    font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+    line-height: 1.2;
+    margin: 0 0 .75rem;
+    text-wrap: balance;
+}
+
+.entry-content h2 { font-size: 1.35rem; }
+.entry-content h3 { font-size: 1.15rem; }
+.entry-content h2,
+.entry-content h3 { margin: 1.5rem 0 .5rem; line-height: 1.25; }
+.entry-content > :first-child { margin-top: 0; }
+
+.entry-content p,
+.entry-content ul,
+.entry-content ol,
+.entry-content blockquote,
+.textwidget p,
+.widget p { margin-top: 0; margin-bottom: .9rem; }
+
+.entry-content p:empty { display: none; }
+.entry-content li { margin-left: 1.25rem; }
+.entry-content p,
+.entry-content li { overflow-wrap: break-word; }
+
+.widget {
+    border-top: none;
+    padding-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.pagination { margin: 0 0 1.5rem; }
+
+span.sticky-post,
+.entry-footer { display: none; }
+
+/* 5. Bilder und Logo */
+img { border-radius: 12px; }
+img.custom-logo { border-radius: 0; }
+
+.entry-content a img { margin: 6px; }
+
+.custom-logo { transition: transform .3s ease; }
+.custom-logo:hover { transform: scale(.99); }
+
+/* 6. Player-Zeile im Slogan-Beitrag */
+.entry-content .flex-cols {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .75rem 1.5rem;
+}
+
+/* von WordPress automatisch eingefügte Umbrüche */
+.flex-cols br { display: none; }
+
+.entry-content .flex-cols .flex-rows1 {
+    margin: 0;
+    flex: 1 1 16rem;
+}
+
+.entry-content .flex-cols .flex-rows2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.entry-content .flex-cols .flex-rows2 > * { margin: 0; }
+
+audio { width: 100%; }
+
+/* 7. Smartphone und kleines Tablet */
+@media (max-width: 800px) {
+    /* Platz für den oben fixierten Player */
+    body:has(calcms-audio-player),
+    body.custom-background:has(calcms-audio-player) { padding-top: 4rem; }
+
+    .site-header { padding: .75rem 1rem; }
+    .site-content { padding: 0 1rem; }
+
+    /* Logo in Normalgröße, Menüknopf daneben */
+    img.custom-logo { max-width: 180px; height: auto; }
+
+    .entry-content figure.wp-caption,
+    .entry-content figure.alignright,
+    .entry-content img.alignright {
+        float: none;
+        display: block;
+        width: auto !important;   /* WordPress setzt die Breite inline */
+        max-width: min(100%, 300px);
+        margin: 0 auto 1rem;
+    }
+
+    .entry-content .flex-cols { flex-direction: column; align-items: flex-start; }
+    .entry-content .flex-cols .flex-rows1 { flex-basis: auto; }
+}
+
+/* 8. Seitenleiste in normaler Textgröße */
+.sidebar .widget,
+.sidebar .widget p,
+.sidebar .textwidget {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.sidebar .widget .widget-title { font-size: 1.05rem; }
+
+/* 9. Mikrointeraktionen */
+
+/* Tastaturfokus gut sichtbar */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+/* nur wenn keine reduzierte Bewegung gewünscht ist */
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Unterstreichung wächst von links ein (Text, Seitenleiste, Menü) */
+    .entry-content p a:not(.more-link),
+    .sidebar .widget a,
+    .main-navigation .primary-menu > li > a {
+        text-decoration: none;
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 0 2px;
+        transition: background-size .25s ease, color .2s ease;
+    }
+
+    .entry-content p a:not(.more-link):hover,
+    .entry-content p a:not(.more-link):focus-visible,
+    .sidebar .widget a:hover,
+    .sidebar .widget a:focus-visible,
+    .main-navigation .primary-menu > li > a:hover,
+    .main-navigation .primary-menu > li > a:focus-visible {
+        text-decoration: none;
+        background-size: 100% 2px;
+    }
+
+    /* Überschriften nehmen beim Überfahren die Linkfarbe an */
+    .entry-title a { transition: color .2s ease; }
+    .entry-title a:hover { color: var(--link); text-decoration: none; }
+
+    /* "weiterlesen" mit nachrückendem Pfeil */
+    .more-link::after {
+        content: " →";
+        display: inline-block;
+        transition: transform .2s ease;
+    }
+    .more-link:hover::after { transform: translateX(4px); }
+
+    /* Menüknopf gibt beim Drücken nach */
+    .menu-toggle { transition: transform .1s ease; }
+    .menu-toggle:active { transform: scale(.95); }
+}
+
+/* Effekte mit Anheben nur bei Maus, nicht bei Touch */
+@media (hover: hover) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+
+    .entry-content figure img { transition: transform .3s ease; }
+    .entry-content figure img:hover { transform: scale(1.02); }
+}
+
+
+

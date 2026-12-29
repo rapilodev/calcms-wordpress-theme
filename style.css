@@ -1,337 +1,285 @@
 /*
- Theme Name:   calcms
- Theme URI:    http://piradio.de/calcms
- Description:  calcms (Twenty Sixteen Child)
- Author:       Milan Chrobok
- Author URI:   http://example.com
- Template:     twentysixteen
- Version:      1.0.1
- License:      GNU General Public License v2 or later
- License URI:  http://www.gnu.org/licenses/gpl-2.0.html
- Tags:         light, dark, two-columns, right-sidebar, responsive-layout, accessibility-ready
- Text Domain:  twenty-sixteen-child
+Theme Name:        calcms
+Theme URI:         https://piradio.de/
+Description:       Eigenständiges, schlankes Theme für Pi Radio mit calcms-Programmplan.
+Author:            Milan Chrobok
+Version:           2.0.0
+Requires at least: 6.4
+Requires PHP:      7.4
+License:           GNU General Public License v3 or later
+License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain:       calcms
 */
 
-/* ==========================================================================
-   piradio.de – Zusätzliches CSS (Design → Customizer → Zusätzliches CSS)
-   ========================================================================== */
+@font-face {
+    font-family: 'piradio-inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("assets/fonts/inter.woff2") format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+    font-family: 'piradio-inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("assets/fonts/inter-ext.woff2") format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
 
-/* 1. Schrift: Inter kommt als 'calcms-inter' vom eigenen Server
-      (@font-face steht in /agenda/css/calcms.css), kein Google Fonts nötig */
-
-/* 2. Farben: hell als Standard, dunkel überschreibt nur die Variablen */
+/* ---------- Farben ---------- */
 :root {
     color-scheme: light dark;
+    --page: #f3f4f6;
     --bg: #fff;
-    --text: #1a1a1a;
-    --link: #0068ad;
-    --line: #ddd;
-    --card: #f4f4f4;
-    --muted: #666;
-    --font: 'calcms-inter', system-ui, sans-serif;
+    --soft: #f7f8f9;
+    --text: #141a26;
+    --muted: #5f6673;
+    --line: #e5e7eb;
+    --accent: #2f627c;
+    --accent-text: #fff;
+    --link: #2f627c;
+    --shadow: 0 10px 40px rgba(15, 23, 42, .08);
 }
-
-/* Nachtfarben: schwarzer Hintergrund, lila Links */
 @media (prefers-color-scheme: dark) {
     :root {
+        --page: #0b0b0d;
         --bg: #121214;
+        --soft: #1c1c20;
         --text: #e4e4e7;
-        --muted: #8e8e99;
+        --muted: #9a9aa5;
+        --line: #2a2a30;
+        --accent: #7c3aed;
         --link: #c4b5fd;
-        --line: #26262b;
-        --card: #1c1c20;
+        --shadow: none;
     }
-
-    /* invertiertes Logo: der schwarze Kasten verschwindet durch "screen" */
-    img.custom-logo { filter: invert(1); mix-blend-mode: screen; }
+    .custom-logo { filter: invert(1); mix-blend-mode: screen; }
 }
 
-/* 3. Grundlayout */
-html,
-body,
-body.custom-background {
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
     margin: 0;
-    padding: 0;
-    background-color: var(--bg);
-}
-
-body,
-button,
-input,
-select,
-textarea,
-h1, h2, h3, h4, h5, h6,
-.site-title,
-.site-description,
-.entry-title,
-.page-title,
-.main-navigation,
-.post-navigation,
-.pagination,
-.widget,
-.widget .widget-title,
-.wp-caption-text {
-    font-family: var(--font);
-}
-
-/* !important nötig: der Slogan-Beitrag setzt "Open Sans" selbst mit !important */
-.entry-content .flex-cols { font-family: var(--font) !important; }
-
-body,
-button,
-input,
-select,
-textarea {
-    font-size: 1rem;
-    line-height: 1.55;
-}
-
-body,
-h1, h2, h3, h4, h5, h6,
-.entry-title a,
-.widget,
-.widget-title,
-.main-navigation a,
-blockquote {
+    background: var(--page);
     color: var(--text);
+    font: 1rem/1.55 'piradio-inter', system-ui, sans-serif;
 }
-
-a,
-.entry-content a,
-.textwidget a {
-    color: var(--link);
-    text-decoration: none;
-    box-shadow: none;
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+audio { width: 100%; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: .45rem .7rem;
+    max-width: 100%;
 }
-
-a:hover,
-a:focus-visible { text-decoration: underline; }
-
-.entry-title a { color: var(--text); }
-
-/* Rahmen und Flächen des Themes an die Farben anpassen */
-.site {
-    margin: 0;
-    background-color: var(--bg);
+textarea { width: 100%; }
+button, input[type="submit"] {
+    cursor: pointer;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: .45rem .9rem;
 }
-
-.main-navigation ul,
-.main-navigation li,
-.widget,
-.pagination,
-.pagination::before,
-.pagination::after,
-blockquote {
-    border-color: var(--line);
+.screen-reader-text {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
-
-.main-navigation ul ul,
-.main-navigation ul ul li {
-    background: var(--card);
-    border-color: var(--line);
-}
-
-.main-navigation ul ul::before,
-.main-navigation ul ul::after { display: none; }
-
-.menu-toggle {
-    color: var(--text);
-    border-color: var(--line);
-    background: transparent;
-}
-
-/* 4. Abstände und Überschriften */
-.site-inner { max-width: 1320px; }
-.site-header { padding: 1rem 4.5455%; }
-.site-content { padding: 0 4.5455%; }
-.site-main { margin-bottom: 1.5rem; }
-.site-main > article { margin-bottom: 2rem; }
-
-.entry-header,
-.entry-content,
-.entry-summary,
-.post-thumbnail { margin-left: 0; margin-right: 0; }
-
-/* Twenty Sixteen rückt Beiträge sonst nach rechts ein (schmale Spalte) */
-.entry-content,
-body:not(.search-results) article:not(.type-page) .entry-content {
-    float: none;
-    width: 100%;
-}
-
-.wp-caption .wp-caption-text { color: var(--muted); }
-
-.entry-title,
-.site-main > article h2.entry-title {
-    font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
-    line-height: 1.2;
-    margin: 0 0 .75rem;
-    text-wrap: balance;
-}
-
-.entry-content h2 { font-size: 1.35rem; }
-.entry-content h3 { font-size: 1.15rem; }
-.entry-content h2,
-.entry-content h3 { margin: 1.5rem 0 .5rem; line-height: 1.25; }
-.entry-content > :first-child { margin-top: 0; }
-
-.entry-content p,
-.entry-content ul,
-.entry-content ol,
-.entry-content blockquote,
-.textwidget p,
-.widget p { margin-top: 0; margin-bottom: .9rem; }
-
-.entry-content p:empty { display: none; }
-.entry-content li { margin-left: 1.25rem; }
-.entry-content p,
-.entry-content li { overflow-wrap: break-word; }
-
-.widget {
-    border-top: none;
-    padding-top: 0;
-    margin-bottom: 1.25rem;
-}
-
-.pagination { margin: 0 0 1.5rem; }
-
-span.sticky-post,
-.entry-footer { display: none; }
-
-/* 5. Bilder und Logo */
-img { border-radius: 12px; }
-img.custom-logo { border-radius: 0; }
-
-.entry-content a img { margin: 6px; }
-
-.custom-logo { transition: transform .3s ease; }
-.custom-logo:hover { transform: scale(.99); }
-
-/* 6. Player-Zeile im Slogan-Beitrag */
-.entry-content .flex-cols {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: .75rem 1.5rem;
-}
-
-/* von WordPress automatisch eingefügte Umbrüche */
-.flex-cols br { display: none; }
-
-.entry-content .flex-cols .flex-rows1 {
-    margin: 0;
-    flex: 1 1 16rem;
-}
-
-.entry-content .flex-cols .flex-rows2 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
+.skip-link:focus {
+    clip-path: none;
     width: auto;
-    min-width: 0;
-    margin: 0;
+    height: auto;
+    left: 1rem;
+    top: 1rem;
+    padding: .5rem 1rem;
+    background: var(--bg);
+    z-index: 1000;
 }
 
+/* ---------- Rahmen ---------- */
+.site {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: var(--bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Kopf ---------- */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--line);
+}
+.site-branding { margin-right: auto; }
+.custom-logo { display: block; width: auto; max-height: 36px; }
+.site-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+
+.main-navigation ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; }
+.main-navigation li { position: relative; }
+.main-navigation a {
+    display: block;
+    padding: .5rem 0;
+    color: var(--muted);
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+.main-navigation a:hover,
+.main-navigation .current-menu-item > a { color: var(--text); }
+.main-navigation .sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -.75rem;
+    z-index: 20;
+    min-width: 12rem;
+    flex-direction: column;
+    padding: .25rem .75rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.main-navigation li:hover > .sub-menu,
+.main-navigation li:focus-within > .sub-menu { display: flex; }
+
+.live-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem .85rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.live-button::before { content: "▶"; font-size: .7rem; }
+.live-button[aria-pressed="true"]::before { content: "❚❚"; }
+.live-button:hover { text-decoration: none; filter: brightness(1.12); }
+
+.extra-navigation ul { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; }
+.extra-navigation a { color: var(--muted); }
+
+.search-toggle, .menu-toggle { background: none; border: 0; padding: .35rem; line-height: 0; }
+.menu-toggle { display: none; }
+.header-search { display: none; flex-basis: 100%; }
+.header-search.is-open { display: block; }
+
+.search-form { display: flex; gap: .5rem; }
+.search-form label { flex: 1; }
+.search-field { width: 100%; }
+
+/* ---------- Inhalt und Seitenleiste ---------- */
+.site-content { display: grid; grid-template-columns: minmax(0, 1fr); }
+.has-sidebar .site-content { grid-template-columns: minmax(0, 1fr) 290px; }
+.site-main { padding: 2rem 2rem 3rem; }
+.sidebar {
+    padding: 1.5rem 1.25rem;
+    border-left: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 0 0 14px 0;
+    font-size: .88rem;
+}
+
+.site-main > article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.entry-header { margin-bottom: 1rem; }
+.entry-title, .page-title { margin: 0 0 .35rem; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
+.page .entry-title { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.4rem); }
+.entry-title a { color: inherit; }
+.entry-meta { color: var(--muted); font-size: .85rem; }
+.entry-content > :first-child { margin-top: 0; }
+.entry-content p, .entry-content ul, .entry-content ol { margin: 0 0 .9rem; }
+.entry-content p:empty { display: none; }
+.entry-content img, .post-thumbnail img { border-radius: 10px; }
+.entry-content blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+.entry-content { overflow-wrap: break-word; }
+.entry-content::after { content: ""; display: table; clear: both; }
+.alignleft { float: left; margin: .25rem 1.25rem .75rem 0; }
+.alignright { float: right; margin: .25rem 0 .75rem 1.25rem; }
+.aligncenter { display: block; margin-inline: auto; }
+.wp-caption { max-width: 100%; }
+.wp-caption-text, figcaption { color: var(--muted); font-size: .8rem; }
+
+/* Player-Zeile im Slogan-Beitrag */
+.entry-content .flex-cols { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; font-family: inherit !important; }
+.entry-content .flex-cols br { display: none; }
+.entry-content .flex-cols .flex-rows1 { flex: 1 1 16rem; margin: 0; }
+.entry-content .flex-cols .flex-rows2 { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-width: 0; margin: 0; }
 .entry-content .flex-cols .flex-rows2 > * { margin: 0; }
 
-audio { width: 100%; }
+.widget { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.widget:last-child { border-bottom: 0; }
+.sidebar div[id^="calcms_"] { background: none; } /* calcms färbt nachts auch die Kapsel selbst */
+.widget-title { margin: 0 0 .75rem; font-size: .8rem; text-transform: uppercase; }
+.widget ul { margin: 0; padding: 0; list-style: none; }
+.widget p { margin: 0 0 .75rem; }
+.widget a { overflow-wrap: anywhere; }
 
-/* 7. Smartphone und kleines Tablet */
+.pagination, .post-navigation { margin-top: 2rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+.pagination .nav-links { justify-content: flex-start; }
+.page-numbers { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 6px; }
+.page-numbers.current { background: var(--accent); color: var(--accent-text); }
+
+.comments-area { margin-top: 2.5rem; }
+.comment-list, .comment-list .children { padding-left: 0; list-style: none; }
+.comment-list .children { padding-left: 1.25rem; }
+.comment-body { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+
+/* ---------- Programmplan: Kopf und Tagesleiste ---------- */
+calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf */
+.day-tabs { display: flex; gap: .25rem; overflow-x: auto; margin: 0 0 .5rem; padding: .25rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+.day-tabs a { flex: none; padding: .35rem .7rem; border-radius: 6px; color: var(--muted); font-size: .8rem; }
+.day-tabs a[aria-current="date"] { color: var(--text); font-weight: 600; }
+.day-tabs a:hover { background: var(--bg); text-decoration: none; }
+.day-tabs .to-calendar { margin-left: auto; }
+
+/* ---------- Fuß ---------- */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.site-footer a { color: var(--muted); }
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 1100px) {
+    .main-navigation { order: 5; flex-basis: 100%; }
+}
+@media (max-width: 1232px) {
+    .site { margin: 0; border-radius: 0; }
+    .sidebar { border-radius: 0; }
+}
 @media (max-width: 800px) {
-    /* Platz für den oben fixierten Player */
-    body:has(calcms-audio-player),
-    body.custom-background:has(calcms-audio-player) { padding-top: 4rem; }
-
-    .site-header { padding: .75rem 1rem; }
-    .site-content { padding: 0 1rem; }
-
-    /* Logo in Normalgröße, Menüknopf daneben */
-    img.custom-logo { max-width: 180px; height: auto; }
-
-    .entry-content figure.wp-caption,
-    .entry-content figure.alignright,
-    .entry-content img.alignright {
-        float: none;
-        display: block;
-        width: auto !important;   /* WordPress setzt die Breite inline */
-        max-width: min(100%, 300px);
-        margin: 0 auto 1rem;
-    }
-
-    .entry-content .flex-cols { flex-direction: column; align-items: flex-start; }
-    .entry-content .flex-cols .flex-rows1 { flex-basis: auto; }
+    .site-header { padding: .75rem 1rem; gap: .5rem; }
+    .live-button { padding: .4rem .6rem; font-size: .75rem; }
+    .custom-logo { max-height: 32px; }
+    .menu-toggle { display: inline-block; }
+    .js .main-navigation { display: none; }
+    .js .main-navigation.is-open { display: block; }
+    .main-navigation ul { flex-direction: column; }
+    .main-navigation a { padding: .65rem 0; }
+    .main-navigation .sub-menu { display: flex; position: static; border: 0; padding: 0 0 0 1rem; }
+    .has-sidebar .site-content { grid-template-columns: minmax(0, 1fr); }
+    .site-main { padding: 1.25rem 1rem 2rem; }
+    .sidebar { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 1rem; }
+    .entry-content .alignleft, .entry-content .alignright { float: none; margin: 0 auto 1rem; display: block; }
+    .site-footer { padding: 1rem; }
 }
 
-/* 8. Seitenleiste in normaler Textgröße */
-.sidebar .widget,
-.sidebar .widget p,
-.sidebar .textwidget {
-    font-size: 1rem;
-    line-height: 1.55;
-}
-
-.sidebar .widget .widget-title { font-size: 1.05rem; }
-
-/* 9. Mikrointeraktionen */
-
-/* Tastaturfokus gut sichtbar */
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 3px;
-}
-
-/* nur wenn keine reduzierte Bewegung gewünscht ist */
 @media (prefers-reduced-motion: no-preference) {
-
-    /* Unterstreichung wächst von links ein (Text, Seitenleiste, Menü) */
-    .entry-content p a:not(.more-link),
-    .sidebar .widget a,
-    .main-navigation .primary-menu > li > a {
-        text-decoration: none;
-        background-image: linear-gradient(currentColor, currentColor);
-        background-repeat: no-repeat;
-        background-position: 0 100%;
-        background-size: 0 2px;
-        transition: background-size .25s ease, color .2s ease;
-    }
-
-    .entry-content p a:not(.more-link):hover,
-    .entry-content p a:not(.more-link):focus-visible,
-    .sidebar .widget a:hover,
-    .sidebar .widget a:focus-visible,
-    .main-navigation .primary-menu > li > a:hover,
-    .main-navigation .primary-menu > li > a:focus-visible {
-        text-decoration: none;
-        background-size: 100% 2px;
-    }
-
-    /* Überschriften nehmen beim Überfahren die Linkfarbe an */
-    .entry-title a { transition: color .2s ease; }
-    .entry-title a:hover { color: var(--link); text-decoration: none; }
-
-    /* "weiterlesen" mit nachrückendem Pfeil */
-    .more-link::after {
-        content: " →";
-        display: inline-block;
-        transition: transform .2s ease;
-    }
-    .more-link:hover::after { transform: translateX(4px); }
-
-    /* Menüknopf gibt beim Drücken nach */
-    .menu-toggle { transition: transform .1s ease; }
-    .menu-toggle:active { transform: scale(.95); }
+    a, .live-button, .sidebar td a { transition: color .2s, background-color .2s, filter .2s; }
 }
-
-/* Effekte mit Anheben nur bei Maus, nicht bei Touch */
-@media (hover: hover) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
-
-    .entry-content figure img { transition: transform .3s ease; }
-    .entry-content figure img:hover { transform: scale(1.02); }
-}
-
-body:not(.custom-background-image)::before,
-body:not(.custom-background-image)::after { display: none; }
-

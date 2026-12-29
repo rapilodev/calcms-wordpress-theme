@@ -1,0 +1,70 @@
+/* Programmliste (calcms). Wird in deren Kapsel (Shadow DOM) eingehängt und überschreibt calcms.css. */
+
+:host > #calcms_list {
+    --plan-text: var(--text);
+    --plan-link: var(--link);
+    --plan-accent: var(--accent);
+    font-family: 'piradio-inter', system-ui, sans-serif;
+    font-size: .9rem;
+    color: var(--text);
+    padding: 0;
+    hyphens: manual;
+    background: none;
+}
+:host > #calcms_list .date { margin: 1.25rem 0 .5rem; padding: 0 0 .5rem; border-bottom: 1px solid var(--line); font-size: .95rem; font-weight: 600; }
+
+:host > #calcms_list .event {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 2.25rem;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    padding: .65rem .75rem;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 !important;
+    background: none;
+}
+:host > #calcms_list .event:hover { background: var(--soft); }
+:host > #calcms_list .event > * { margin: 0; padding: 0; }
+:host > #calcms_list .time { display: block; grid-column: 1; grid-row: 1; width: auto; padding: 0; font-size: .85rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+:host > #calcms_list .summary { display: block; grid-column: 2; grid-row: 1; width: auto; min-width: 0; }
+:host > #calcms_list .summary a { line-height: 1.4; color: var(--text); }
+:host > #calcms_list .title,
+:host > #calcms_list .title a { font-weight: 600; }
+:host > #calcms_list .subtitle { font-weight: 600; }
+:host > #calcms_list .excerpt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: .8rem; opacity: 1; }
+:host > #calcms_list .excerpt * { display: inline; margin: 0; }
+:host > #calcms_list .location { display: none; }
+:host > #calcms_list .icon,
+:host > #calcms_list .events-base .icon { display: block; grid-column: 3; grid-row: 1; width: 2.25rem; margin: 0; order: 0; border-radius: 6px; }
+:host > #calcms_list .events-base img,
+:host > #calcms_list .icon img { display: block; width: 2.25rem; height: 2.25rem; margin: 0; object-fit: cover; border-radius: 6px; }
+
+:host > #calcms_list .event.running,
+:host > #calcms_list .event.running:hover { background: var(--soft); border-left-color: var(--accent); opacity: 1; }
+:host > #calcms_list .event.running :is(.time, .summary, .excerpt, a, .title, .subtitle) { background: none; color: var(--text); }
+:host > #calcms_list .event.running .excerpt { color: var(--muted); }
+:host > #calcms_list .event.running .time::after {
+    content: "● LIVE";
+    display: block;
+    width: max-content;
+    margin-top: .2rem;
+    padding: 0 .4rem;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: .65rem;
+    font-weight: 700;
+}
+
+:host > #calcms_list a.load-prev,
+:host > #calcms_list a.load-next { display: block; margin: .75rem 0; padding: .5rem; text-align: center; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+
+@media (max-width: 800px) {
+    :host > #calcms_list .event { grid-template-columns: 3.5rem minmax(0, 1fr) 2.25rem; gap: .75rem; padding: .65rem .4rem; }
+    :host > #calcms_list .excerpt { display: none; width: auto; }
+}
