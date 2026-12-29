@@ -115,6 +115,8 @@ function calcms_radio_assets() {
 	wp_enqueue_script( 'calcms', '/agenda/js/calcms.js', array(), calcms_radio_version( $root . '/agenda/js/calcms.js' ), true );
 	wp_enqueue_script( 'calcms-cust', '/agenda/js/calcms.cust.js', array( 'calcms' ), calcms_radio_version( $root . '/agenda/js/calcms.cust.js' ), true );
 	wp_enqueue_script( 'calcms-schedule', '/agenda/js/calcms-schedule.js', array( 'calcms-cust', 'calcms-widgets' ), calcms_radio_version( $root . '/agenda/js/calcms-schedule.js' ), true );
+	// gilt fuer eine Programmliste, die nur als Element #calcms_list im Seiteninhalt steht
+	wp_add_inline_script( 'calcms-schedule', 'window.calcmsConfig = window.calcmsConfig || {}; window.calcmsConfig.schedule = "compact noheader";', 'before' );
 	wp_enqueue_script( 'calcms-radio', $uri . '/assets/js/theme.js', array(), calcms_radio_version( $dir . '/assets/js/theme.js' ), true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {

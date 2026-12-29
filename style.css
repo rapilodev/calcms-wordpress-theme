@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.8
+Version:           1.7.11
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -49,6 +49,13 @@ Text Domain:       calcms-radio
     --calcms-muted: var(--muted);
     --calcms-line: var(--line);
     --calcms-soft: var(--soft);
+    /* eine Tönung für alles, was man als Fläche anklicken kann, auch im Programmplan */
+    --hover: color-mix(in srgb, var(--accent) 12%, transparent);
+    --press: color-mix(in srgb, var(--accent) 22%, transparent);
+    --calcms-hover: var(--hover);
+    /* eine Rundung für Kästen, Knöpfe, Felder und Bilder; nur der Seitenrahmen ist runder */
+    --radius: 4px;
+    --calcms-radius: var(--radius);
     --calcms-link: var(--link);
     --calcms-accent: var(--accent);
     --calcms-accent-text: var(--accent-text);
@@ -83,12 +90,19 @@ audio { width: 100%; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Rückmeldungen: Textlinks werden unterstrichen, Flächen getönt, Felder bekommen einen farbigen Rand */
+.main-navigation a, a.page-numbers, .search-toggle, .menu-toggle { border-radius: var(--radius); }
+.main-navigation a:hover, a.page-numbers:hover { text-decoration: none; }
+.main-navigation a:hover, a.page-numbers:hover, button:hover, input[type="submit"]:hover { background: var(--hover); }
+.main-navigation a:active, a.page-numbers:active, button:active, input[type="submit"]:active { background: var(--press); }
+input:not([type="submit"]):hover, select:hover, textarea:hover { border-color: var(--link); }
 h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
 button, input, select, textarea { font: inherit; color: inherit; }
 input, select, textarea {
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: var(--radius);
     padding: .45rem .7rem;
     max-width: 100%;
 }
@@ -97,7 +111,7 @@ button, input[type="submit"] {
     cursor: pointer;
     background: var(--soft);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: var(--radius);
     padding: .45rem .9rem;
 }
 .screen-reader-text {
@@ -145,7 +159,8 @@ button, input[type="submit"] {
 .main-navigation li { position: relative; }
 .main-navigation a {
     display: block;
-    padding: .5rem 0;
+    margin: 0 -.5rem;
+    padding: .5rem;
     color: var(--muted);
     font-size: .8rem;
     text-transform: uppercase;
@@ -164,7 +179,7 @@ button, input[type="submit"] {
     padding: .25rem .75rem;
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
 }
 .main-navigation li:hover > .sub-menu,
 .main-navigation li:focus-within > .sub-menu { display: flex; }
@@ -196,14 +211,14 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .has-sidebar .site-content { grid-template-columns: minmax(0, 1fr) 290px; }
 .site-main { padding: 2rem 2rem 3rem; }
 .sidebar {
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem;
     border-left: 1px solid var(--line);
     background: var(--soft);
     border-radius: 0 0 14px 0;
     font-size: .88rem;
 }
 
-.pinned { margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
+.pinned { margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); }
 .pinned-widget:first-child > :first-child { margin-top: 0; }
 .pinned-widget:last-child > :last-child { margin-bottom: 0; }
 .site-main > article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
@@ -215,7 +230,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .entry-content > :first-child { margin-top: 0; }
 .entry-content p, .entry-content ul, .entry-content ol { margin: 0 0 .9rem; }
 .entry-content p:empty { display: none; }
-.entry-content img, .post-thumbnail img { border-radius: 10px; }
+.entry-content img, .post-thumbnail img { border-radius: var(--radius); }
 .entry-content blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
 .entry-content { overflow-wrap: break-word; }
 .entry-content::after { content: ""; display: table; clear: both; }
@@ -225,9 +240,9 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .wp-caption { max-width: 100%; }
 .wp-caption-text, figcaption { color: var(--muted); font-size: .8rem; }
 
-.widget { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.widget { margin-bottom: 1rem; padding-bottom: 1.125rem; border-bottom: 1px solid var(--line); }
 .widget:last-child { border-bottom: 0; }
-.widget-title { margin: 0 0 .75rem; font-size: .8rem; text-transform: uppercase; }
+.widget-title { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; }
 .widget ul { margin: 0; padding: 0; list-style: none; }
 .widget p { margin: 0 0 .75rem; }
 .widget a { overflow-wrap: anywhere; }
@@ -235,7 +250,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .pagination, .post-navigation { margin-top: 2rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
 .pagination .nav-links { justify-content: flex-start; }
-.page-numbers { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 6px; }
+.page-numbers { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .page-numbers.current { background: var(--accent); color: var(--accent-text); }
 
 .comments-area { margin-top: 2.5rem; }
@@ -264,7 +279,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
     .js .main-navigation { display: none; }
     .js .main-navigation.is-open { display: block; }
     .main-navigation ul { flex-direction: column; }
-    .main-navigation a { padding: .65rem 0; }
+    .main-navigation a { padding: .65rem .5rem; }
     .main-navigation .sub-menu { display: flex; position: static; border: 0; padding: 0 0 0 1rem; }
     .has-sidebar .site-content { grid-template-columns: minmax(0, 1fr); }
     .site-main { padding: 1.25rem 1rem 2rem; }
@@ -274,5 +289,5 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    a, .sidebar td a { transition: color .2s, background-color .2s, filter .2s; }
+    a, button, input, select, textarea { transition: color .15s, background-color .15s, border-color .15s, filter .15s; }
 }

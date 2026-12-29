@@ -75,7 +75,7 @@ The theme contains no CSS for the inside of calcms components: it sets the `--ca
 | calcms: Neue Kommentare | `<calcms-newest-comments>` |
 | calcms: Jetzt läuft | `<calcms-now>`, optionally for one studio or project; shown on every page |
 
-The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`, `calcms-schedule.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
+The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste and Jetzt läuft widgets. The widgets only output elements; loading and filling them is up to calcms (`/agenda/js/calcms-widgets.js`, `calcms-schedule.js`). Do not add the Programmliste to a page that has `#calcms_list` in its content. A list that exists only as `#calcms_list` in the content gets the same compact look without the "Jetzt" line. They replace Custom HTML widgets with the same elements, so delete those.
 
 The day bar above the schedule comes from calcms.
 
