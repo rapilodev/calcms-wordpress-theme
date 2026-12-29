@@ -1,6 +1,6 @@
 <?php
 /**
- * Widgets für calcms: Programmliste, Kalender, kommende Sendungen, neue Kommentare.
+ * Widgets für calcms: Programmliste, Kalender, kommende Sendungen, neue Kommentare, Sendungssuche.
  * Sie geben nur den Platzhalter aus, den die calcms-Skripte füllen.
  */
 
@@ -32,8 +32,14 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 		}
 		// calcms.cust.js entfernt außerhalb des Programms das Element zwei Ebenen darüber,
 		// die zusätzliche Ebene sorgt dafür, dass das genau dieses Widget ist
-		printf( '<div class="calcms-widget"><div id="%s">Bitte warten…</div></div>', esc_attr( $this->element_id ) );
+		printf( '<div class="calcms-widget"><div id="%s">', esc_attr( $this->element_id ) );
+		$this->content();
+		echo '</div></div>';
 		echo $args['after_widget'];
+	}
+
+	protected function content() {
+		echo 'Bitte warten…';
 	}
 
 	public function form( $instance ) {
@@ -71,5 +77,22 @@ class Calcms_Radio_Comments_Widget extends Calcms_Radio_Calcms_Widget {
 class Calcms_Radio_List_Widget extends Calcms_Radio_Calcms_Widget {
 	public function __construct() {
 		parent::__construct( 'calcms_list', 'Programmliste', 'Die Sendungen des Tages.' );
+	}
+}
+
+class Calcms_Radio_Search_Widget extends Calcms_Radio_Calcms_Widget {
+	public function __construct() {
+		parent::__construct( 'calcms_search', 'Sendungssuche', 'Suche nach Sendungen; die Treffer erscheinen in der Programmliste.' );
+	}
+
+	// Markup, wie calcms es erwartet
+	protected function content() {
+		?>
+		<input id="calcms_search_field" name="search" value="" placeholder="&#128269; Suche" aria-label="Search" oninput="calcms.selectSearchEventListener();return false;">
+		<select id="calcms_archive" name="calcms_archive" onchange="calcms.selectSearchEventListener();return false;">
+			<option value="1">vergangene</option>
+			<option value="0" selected="selected">zukünftige</option>
+		</select>
+		<?php
 	}
 }
