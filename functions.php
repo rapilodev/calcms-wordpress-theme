@@ -41,6 +41,7 @@ function calcms_radio_header_widgets() {
 		) );
 	}
 	register_widget( 'Calcms_Radio_Player_Widget' );
+	register_widget( 'Calcms_Radio_List_Widget' );
 	register_widget( 'Calcms_Radio_Calendar_Widget' );
 	register_widget( 'Calcms_Radio_Playlist_Widget' );
 	register_widget( 'Calcms_Radio_Comments_Widget' );

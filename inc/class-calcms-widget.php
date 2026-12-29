@@ -1,6 +1,6 @@
 <?php
 /**
- * Widgets für calcms: Kalender, kommende Sendungen, neue Kommentare.
+ * Widgets für calcms: Programmliste, Kalender, kommende Sendungen, neue Kommentare.
  * Sie geben nur den Platzhalter aus, den die calcms-Skripte füllen.
  */
 
@@ -65,5 +65,11 @@ class Calcms_Radio_Playlist_Widget extends Calcms_Radio_Calcms_Widget {
 class Calcms_Radio_Comments_Widget extends Calcms_Radio_Calcms_Widget {
 	public function __construct() {
 		parent::__construct( 'calcms_newest_comments', 'Neue Kommentare', 'Die neuesten Kommentare zu Sendungen.' );
+	}
+}
+
+class Calcms_Radio_List_Widget extends Calcms_Radio_Calcms_Widget {
+	public function __construct() {
+		parent::__construct( 'calcms_list', 'Programmliste', 'Die Sendungen des Tages.' );
 	}
 }

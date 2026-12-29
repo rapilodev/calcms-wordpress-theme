@@ -63,20 +63,8 @@
 		});
 	}
 
-	// Kalender nachladen, falls die Seite ihn nicht schon vom Server enthält
-	function loadCalendar() {
-		if (!window.calcms || !calcms.content) return;
-		var box = calcms.content('calcms_calendar');
-		if (!box || box.querySelector('table')) return;
-		var d = new Date();
-		var pad = function (n) { return String(n).padStart(2, '0'); };
-		var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-		calcms.updateContainer('calcms_calendar', calcms.get('calendar_url') + '/' + today + '/');
-	}
-
 	// läuft nach dem DOMContentLoaded-Handler von calcms.cust.js
 	document.addEventListener('DOMContentLoaded', function () {
 		styleCapsules();
-		loadCalendar();
 	});
 })();

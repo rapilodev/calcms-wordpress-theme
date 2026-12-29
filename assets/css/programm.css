@@ -68,3 +68,18 @@
     :host > #calcms_list .event { grid-template-columns: 3.5rem minmax(0, 1fr) 2.25rem; gap: .75rem; padding: .65rem .4rem; }
     :host > #calcms_list .excerpt { display: none; width: auto; }
 }
+
+/* schmaler Platz, z. B. Seitenleiste: Zeit über dem Titel, ohne Bild und Anreißer */
+:host > #calcms_list { container-type: inline-size; }
+@container (max-width: 20rem) {
+    :host > #calcms_list .event { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .55rem .5rem; }
+    :host > #calcms_list .time,
+    :host > #calcms_list .summary { grid-column: 1; grid-row: auto; }
+    :host > #calcms_list .excerpt,
+    :host > #calcms_list .icon,
+    :host > #calcms_list .events-base .icon { display: none; }
+    :host > #calcms_list .event.running .time::after { display: inline-block; margin: 0 0 0 .5rem; }
+}
+
+/* in Widget-Bereichen ohne die Einrückung von calcms */
+:host > #calcms_list .events-base { width: 100%; max-width: none; margin-inline: 0; padding-inline: 0; }
