@@ -22,6 +22,7 @@ function calcms_radio_customize_logo( $wp_customize ) {
 add_action( 'customize_register', 'calcms_radio_customize_logo' );
 
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
+require_once get_template_directory() . '/inc/class-calcms-widget.php';
 
 // Widget-Bereiche im Kopf, z. B. für den Audio-Player
 function calcms_radio_header_widgets() {
@@ -40,6 +41,9 @@ function calcms_radio_header_widgets() {
 		) );
 	}
 	register_widget( 'Calcms_Radio_Player_Widget' );
+	register_widget( 'Calcms_Radio_Calendar_Widget' );
+	register_widget( 'Calcms_Radio_Playlist_Widget' );
+	register_widget( 'Calcms_Radio_Comments_Widget' );
 }
 add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
 

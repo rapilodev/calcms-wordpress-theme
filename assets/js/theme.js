@@ -46,38 +46,6 @@
 		});
 	});
 
-	// Tagesleiste über dem Programmplan (nur auf der Tagesübersicht)
-	function dayTabs() {
-		var list = document.getElementById('calcms_list');
-		var title = document.querySelector('header.entry-header h1');
-		if (!list || !title || title.textContent.trim() !== 'Programm') return;
-		var nav = document.createElement('nav');
-		nav.className = 'day-tabs';
-		nav.setAttribute('aria-label', 'Tage');
-		var shown = (location.pathname.match(/sendungen\/(\d{4}-\d{2}-\d{2})\.html/) || [])[1];
-		var pad = function (n) { return String(n).padStart(2, '0'); };
-		for (var i = 0; i < 6; i++) {
-			var d = new Date();
-			d.setDate(d.getDate() + i);
-			var iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-			var text = d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.,/, ',').replace(/\.$/, '');
-			var a = document.createElement('a');
-			a.href = '/programm/sendungen/' + iso + '.html';
-			a.textContent = i === 0 ? 'Heute (' + text + ')' : text;
-			if (shown ? shown === iso : i === 0) a.setAttribute('aria-current', 'date');
-			nav.append(a);
-		}
-		if (document.getElementById('calcms_calendar')) {
-			var cal = document.createElement('a');
-			cal.href = '#calcms_calendar';
-			cal.className = 'to-calendar';
-			cal.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-			cal.setAttribute('aria-label', 'Zum Kalender');
-			nav.append(cal);
-		}
-		list.before(nav);
-	}
-
 	// Theme-Gestaltung in die calcms-Kapseln (Shadow DOM) einhängen
 	function styleCapsule(id, href) {
 		var host = document.getElementById(id);
@@ -95,9 +63,20 @@
 		});
 	}
 
+	// Kalender nachladen, falls die Seite ihn nicht schon vom Server enthält
+	function loadCalendar() {
+		if (!window.calcms || !calcms.content) return;
+		var box = calcms.content('calcms_calendar');
+		if (!box || box.querySelector('table')) return;
+		var d = new Date();
+		var pad = function (n) { return String(n).padStart(2, '0'); };
+		var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+		calcms.updateContainer('calcms_calendar', calcms.get('calendar_url') + '/' + today + '/');
+	}
+
 	// läuft nach dem DOMContentLoaded-Handler von calcms.cust.js
 	document.addEventListener('DOMContentLoaded', function () {
-		dayTabs();
 		styleCapsules();
+		loadCalendar();
 	});
 })();

@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Playern.
 Author:            Milan Chrobok
-Version:           1.2.0
+Version:           1.4.0
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -158,6 +158,7 @@ button, input[type="submit"] {
 
 .header-area { display: flex; flex-wrap: wrap; gap: .5rem; }
 .header-area-logo { margin-top: .5rem; }
+.player-shortcode { margin: 1em 0; }
 .live-player { display: inline-flex; align-items: stretch; gap: 1px; }
 .live-player .live-button { border-radius: 6px 0 0 6px; }
 .stream-link { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: 0 6px 6px 0; background: var(--accent); color: var(--accent-text); }
@@ -243,13 +244,10 @@ button, input[type="submit"] {
 .comment-list .children { padding-left: 1.25rem; }
 .comment-body { padding: .75rem 0; border-bottom: 1px solid var(--line); }
 
-/* ---------- Programmplan: Kopf und Tagesleiste ---------- */
+/* ---------- Programmplan ---------- */
+/* Rahmen kommt aus der Kapsel, nicht zusätzlich vom Element außen herum */
+body div#calcms_calendar { border: 0; padding: 0; background: none; }
 calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf */
-.day-tabs { display: flex; gap: .25rem; overflow-x: auto; margin: 0 0 .5rem; padding: .25rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
-.day-tabs a { flex: none; padding: .35rem .7rem; border-radius: 6px; color: var(--muted); font-size: .8rem; }
-.day-tabs a[aria-current="date"] { color: var(--text); font-weight: 600; }
-.day-tabs a:hover { background: var(--bg); text-decoration: none; }
-.day-tabs .to-calendar { margin-left: auto; }
 
 /* ---------- Fuß ---------- */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }

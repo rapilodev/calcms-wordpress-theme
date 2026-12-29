@@ -39,6 +39,18 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		echo $args['after_widget'];
 	}
 
+	// [audio_player url="https://…" label="…"] in Beiträgen und Seiten
+	public static function shortcode( $atts ) {
+		$atts = shortcode_atts( array( 'url' => '', 'label' => '' ), $atts, 'audio_player' );
+		ob_start();
+		the_widget(
+			__CLASS__,
+			array( 'url' => $atts['url'], 'label' => sanitize_text_field( $atts['label'] ) ),
+			array( 'before_widget' => '<div class="player-shortcode">', 'after_widget' => '</div>' )
+		);
+		return ob_get_clean();
+	}
+
 	public function form( $instance ) {
 		$fields = array(
 			'label' => array( 'Beschriftung', 'text', 'Live hören' ),
@@ -64,3 +76,5 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		);
 	}
 }
+
+add_shortcode( 'audio_player', array( 'Calcms_Radio_Player_Widget', 'shortcode' ) );
