@@ -6,6 +6,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// die Programmseite ist die Seite mit dem Titel "Programm"
+function calcms_radio_is_schedule() {
+	return is_singular() && 'Programm' === trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) );
+}
+
 abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 
 	// ID, die calcms erwartet; darf je Seite nur einmal vorkommen
@@ -21,6 +26,10 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
+		// außerhalb der Programmseite erscheint nur die Programmliste
+		if ( 'calcms_list' !== $this->element_id && ! calcms_radio_is_schedule() ) {
+			return;
+		}
 		if ( isset( self::$used[ $this->element_id ] ) ) {
 			return;
 		}
@@ -30,8 +39,6 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 		if ( ! empty( $instance['title'] ) ) {
 			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
-		// calcms.cust.js entfernt außerhalb des Programms das Element zwei Ebenen darüber,
-		// die zusätzliche Ebene sorgt dafür, dass das genau dieses Widget ist
 		printf( '<div class="calcms-widget"><div id="%s">', esc_attr( $this->element_id ) );
 		$this->content();
 		echo '</div></div>';
