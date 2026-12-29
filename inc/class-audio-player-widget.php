@@ -1,15 +1,19 @@
 <?php
 /**
- * Widget "Audio-Stream-Player": ein Knopf je Stream, in jedem Widget-Bereich einsetzbar.
+ * Widget "Audio-Stream-Player": ein Player je Stream, in jedem Widget-Bereich einsetzbar.
+ * Es gibt nur <calcms-audio-player> aus; Verhalten und Gestaltung kommen von calcms.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 class Calcms_Radio_Player_Widget extends WP_Widget {
 
+	// die laufende Sendung dieser calcms-Installation
+	const RUNNING = '/agenda/event/running/rds/';
+
 	public function __construct() {
 		parent::__construct( 'calcms_radio_player', 'Audio-Stream-Player', array(
-			'description'                 => 'Knopf für einen Audio-Stream mit Link zur Stream-Adresse.',
+			'description'                 => 'Player für einen Audio-Stream, wahlweise mit der laufenden Sendung.',
 			'customize_selective_refresh' => false,
 		) );
 	}
@@ -19,6 +23,23 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		return preg_match( '#^https?://#i', $value ) ? esc_url_raw( $value, array( 'http', 'https' ) ) : '';
 	}
 
+	// Adresse der laufenden Sendung: vollständig oder ein Pfad auf dieser Domain
+	private static function now_url( $value ) {
+		$value = trim( (string) $value );
+		return preg_match( '#^(https?://|/(?!/))#i', $value ) ? esc_url_raw( $value, array( 'http', 'https' ) ) : '';
+	}
+
+	// Häkchen ohne eigene Adresse: die eigene Installation; ohne Häkchen keine Sendungsanzeige.
+	// Widgets ohne gespeichertes Häkchen zeigen die Sendung, wenn eine Adresse eingetragen ist.
+	private static function running_url( $instance ) {
+		$now  = self::now_url( isset( $instance['now'] ) ? $instance['now'] : '' );
+		$show = isset( $instance['show'] ) ? ! empty( $instance['show'] ) : '' !== $now;
+		if ( ! $show ) {
+			return '';
+		}
+		return '' === $now ? self::RUNNING : $now;
+	}
+
 	// ohne gültige Adresse erscheint nichts
 	public function widget( $args, $instance ) {
 		$url = self::url( isset( $instance['url'] ) ? $instance['url'] : '' );
@@ -26,26 +47,27 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 			return;
 		}
 		$label = empty( $instance['label'] ) ? 'Live hören' : $instance['label'];
+		$now   = self::running_url( $instance );
 		echo $args['before_widget'];
-		?>
-		<span class="live-player">
-			<a class="live-button" href="<?php echo esc_url( $url ); ?>" role="button" aria-pressed="false"><?php echo esc_html( $label ); ?></a>
-			<a class="stream-link" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener" title="<?php echo esc_attr( $url ); ?>">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-				<span class="screen-reader-text">Stream-Adresse: <?php echo esc_html( $label ); ?></span>
-			</a>
-		</span>
-		<?php
+		// der Link im Element bleibt sichtbar, solange kein Skript den Player aufbaut
+		printf(
+			'<calcms-audio-player src="%1$s" label="%2$s"%3$s><a href="%1$s">%4$s</a></calcms-audio-player>',
+			esc_url( $url ),
+			esc_attr( $label ),
+			'' === $now ? '' : ' now-url="' . esc_url( $now ) . '"',
+			esc_html( $label )
+		);
 		echo $args['after_widget'];
 	}
 
-	// [audio_player url="https://…" label="…"] in Beiträgen und Seiten
+	// [audio_player url="https://…" label="…" now="1"] in Beiträgen und Seiten; now: 1 oder eine Adresse
 	public static function shortcode( $atts ) {
-		$atts = shortcode_atts( array( 'url' => '', 'label' => '' ), $atts, 'audio_player' );
+		$atts = shortcode_atts( array( 'url' => '', 'label' => '', 'now' => '' ), $atts, 'audio_player' );
+		$now = self::now_url( $atts['now'] );
 		ob_start();
 		the_widget(
 			__CLASS__,
-			array( 'url' => $atts['url'], 'label' => sanitize_text_field( $atts['label'] ) ),
+			array( 'url' => $atts['url'], 'label' => sanitize_text_field( $atts['label'] ), 'now' => $now, 'show' => '1' === $atts['now'] || '' !== $now ? 1 : 0 ),
 			array( 'before_widget' => '<div class="player-shortcode">', 'after_widget' => '</div>' )
 		);
 		return ob_get_clean();
@@ -67,12 +89,31 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 				esc_attr( $field[2] )
 			);
 		}
+		$now = isset( $instance['now'] ) ? $instance['now'] : '';
+		printf(
+			'<p><input class="checkbox" id="%1$s" name="%2$s" type="checkbox" value="1"%3$s> <label for="%1$s">laufende Sendung anzeigen</label></p>',
+			esc_attr( $this->get_field_id( 'show' ) ),
+			esc_attr( $this->get_field_name( 'show' ) ),
+			checked( '' !== self::running_url( $instance ), true, false )
+		);
+		printf(
+			'<p><label for="%1$s">Andere Adresse der Sendung (optional)</label><input class="widefat" id="%1$s" name="%2$s" type="text" value="%3$s"></p>',
+			esc_attr( $this->get_field_id( 'now' ) ),
+			esc_attr( $this->get_field_name( 'now' ) ),
+			esc_attr( $now )
+		);
+		printf(
+			'<p class="description">Leer gilt <code>%1$s</code>. Möglich sind zum Beispiel <code>%1$s?studio_id=2</code>, <code>%1$s?project_id=1</code> oder eine andere calcms-Installation: <code>https://example.org%1$s</code></p>',
+			esc_html( self::RUNNING )
+		);
 	}
 
 	public function update( $new_instance, $old_instance ) {
 		return array(
 			'label' => sanitize_text_field( isset( $new_instance['label'] ) ? $new_instance['label'] : '' ),
 			'url'   => self::url( isset( $new_instance['url'] ) ? $new_instance['url'] : '' ),
+			'now'   => self::now_url( isset( $new_instance['now'] ) ? $new_instance['now'] : '' ),
+			'show'  => empty( $new_instance['show'] ) ? 0 : 1,
 		);
 	}
 }

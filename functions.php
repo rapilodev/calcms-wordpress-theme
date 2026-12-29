@@ -109,6 +109,7 @@ function calcms_radio_assets() {
 	wp_enqueue_style( 'calcms', '/agenda/css/calcms.css', array(), calcms_radio_version( $root . '/agenda/css/calcms.css' ) );
 	wp_enqueue_style( 'calcms-radio', get_stylesheet_uri(), array( 'calcms' ), calcms_radio_version( $dir . '/style.css' ) );
 
+	wp_enqueue_script( 'calcms-player', '/agenda/js/calcms-player.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-player.js' ), true );
 	wp_enqueue_script( 'calcms', '/agenda/js/calcms.js', array(), calcms_radio_version( $root . '/agenda/js/calcms.js' ), true );
 	wp_enqueue_script( 'calcms-cust', '/agenda/js/calcms.cust.js', array( 'calcms' ), calcms_radio_version( $root . '/agenda/js/calcms.cust.js' ), true );
 	// nach calcms.cust.js, weil die Kapseln dort angelegt werden

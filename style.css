@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.3
+Version:           1.7.5
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -171,25 +171,12 @@ button, input[type="submit"] {
 .header-area { display: flex; flex-wrap: wrap; gap: .5rem; }
 .header-area-logo { margin-top: .5rem; }
 .player-shortcode { margin: 1em 0; }
-.live-player { display: inline-flex; align-items: stretch; gap: 1px; }
-.live-player .live-button { border-radius: 6px 0 0 6px; }
-.stream-link { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: 0 6px 6px 0; background: var(--accent); color: var(--accent-text); }
-.stream-link:hover { filter: brightness(1.12); }
-.live-button {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .45rem .85rem;
-    border-radius: 6px;
-    background: var(--accent);
-    color: var(--accent-text);
-    font-size: .8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-}
-.live-button::before { content: "▶"; font-size: .7rem; }
-.live-button[aria-pressed="true"]::before { content: "❚❚"; }
-.live-button:hover { text-decoration: none; filter: brightness(1.12); }
+.player-shortcode, .widget calcms-audio-player { max-width: 100%; }
+calcms-audio-player::part(button) { text-transform: uppercase; }
+/* im Kopf braucht die Sendungsanzeige eine Breite */
+.header-area calcms-audio-player[now-url] { width: 18rem; }
+/* solange calcms den Player nicht aufgebaut hat, bleibt ein Link */
+calcms-audio-player:not(:defined) > a { font-weight: 600; }
 
 .extra-navigation ul { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; }
 .extra-navigation a { color: var(--muted); }
@@ -276,7 +263,7 @@ calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf
 }
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
-    .live-button { padding: .4rem .6rem; font-size: .75rem; }
+    .header-area calcms-audio-player::part(button) { padding: .4rem .6rem; }
     .custom-logo { max-height: 32px; }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }
@@ -292,5 +279,5 @@ calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    a, .live-button, .sidebar td a { transition: color .2s, background-color .2s, filter .2s; }
+    a, .sidebar td a { transition: color .2s, background-color .2s, filter .2s; }
 }

@@ -45,12 +45,12 @@ Everything here is optional. What is not configured does not appear.
 
 ### Audio stream player
 
-Add the **Audio-Stream-Player** widget under Appearance → Widgets, once per stream. Each has a label and a stream address, and shows a play button with a link to the address. Only one stream plays at a time. Without an `http(s)://` address nothing is shown. Use `https`, as browsers may block `http` audio on an `https` site.
+Add the **Audio-Stream-Player** widget under Appearance → Widgets, once per stream. Each has a label and a stream address. Tick **laufende Sendung anzeigen** to show the running show (off by default). It is read from `/agenda/event/running/rds/`; another address can be entered, for example with `?studio_id=2` or `?project_id=1`, or `https://example.org/agenda/event/running/rds/` of another calcms installation. The player is calcms's `<calcms-audio-player>`: a play button and a link to the stream; its width decides how much of the show title appears. Only one stream plays at a time. Without an `http(s)://` stream address nothing is shown. Use `https`, as browsers may block `http` audio on an `https` site.
 
 In posts and pages use the shortcode:
 
 ```
-[audio_player url="https://example.org/stream.mp3" label="Listen live"]
+[audio_player url="https://example.org/stream.mp3" label="Listen live" now="1"]
 ```
 
 Widget areas for players:
