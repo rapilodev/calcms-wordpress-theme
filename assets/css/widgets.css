@@ -3,21 +3,7 @@
 :host a { color: var(--link) !important; }
 
 :host > #calcms_calendar {
-    --cal-bg: var(--bg);
-    --cal-text: var(--text);
-    --cal-line: var(--line);
-    --cal-head-bg: var(--bg);
-    --cal-head-text: var(--text);
-    --cal-head-hover: var(--soft);
-    --cal-arrow: var(--text);
-    --cal-weekday-bg: var(--bg);
-    --cal-weekday: var(--muted);
-    --cal-day: var(--text);
-    --cal-other: var(--muted);
-    --cal-selected: var(--bg);
     --cal-hover: var(--accent);
-    --cal-today: var(--accent);
-    --cal-today-text: #fff;
     border: 1px solid var(--line);
     padding: .25rem !important;
     background: var(--bg) !important;

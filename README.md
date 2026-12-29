@@ -72,9 +72,11 @@ Widget areas for players:
 | calcms: Kommende Sendungen | `#calcms_playlist` |
 | calcms: Neue Kommentare | `#calcms_newest_comments` |
 
-The title is optional. Each widget is shown once per page. calcms removes all but the Programmliste on pages whose title is not "Programm". The widgets only define the elements and load nothing themselves; filling them is up to calcms. Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
+The title is optional. Each widget is shown once per page. On pages whose title is not "Programm" the theme renders only the Programmliste widget. The widgets only define the elements and load nothing themselves; filling them is up to calcms. Do not add the Programmliste to a page that has `#calcms_list` in its content. They replace Custom HTML widgets with the same elements, so delete those.
 
 The day bar above the schedule comes from calcms.
+
+Colours and font of the calcms parts follow the theme through the `--calcms-*` variables at the top of `style.css`. A child theme or additional CSS can set them too.
 
 ## Files
 

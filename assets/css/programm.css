@@ -1,10 +1,6 @@
 /* Programmliste (calcms). Wird in deren Kapsel (Shadow DOM) eingehängt und überschreibt calcms.css. */
 
 :host > #calcms_list {
-    --plan-text: var(--text);
-    --plan-link: var(--link);
-    --plan-accent: var(--accent);
-    font-family: 'calcms-radio-inter', system-ui, sans-serif;
     font-size: .9rem;
     color: var(--text);
     padding: 0;
