@@ -24,7 +24,7 @@ add_action( 'customize_register', 'calcms_radio_customize_logo' );
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
 
-// Widget-Bereiche im Kopf, z. B. für den Audio-Player
+// Widget-Bereiche im Kopf, z. B. für den Audio-Stream-Player
 function calcms_radio_header_widgets() {
 	$areas = array(
 		'header-logo'  => 'Kopf: unter dem Logo',

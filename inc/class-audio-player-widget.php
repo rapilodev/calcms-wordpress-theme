@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget "Audio-Player": ein Knopf je Stream, in jedem Widget-Bereich einsetzbar.
+ * Widget "Audio-Stream-Player": ein Knopf je Stream, in jedem Widget-Bereich einsetzbar.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 class Calcms_Radio_Player_Widget extends WP_Widget {
 
 	public function __construct() {
-		parent::__construct( 'calcms_radio_player', 'Audio-Player', array(
+		parent::__construct( 'calcms_radio_player', 'Audio-Stream-Player', array(
 			'description'                 => 'Knopf für einen Audio-Stream mit Link zur Stream-Adresse.',
 			'customize_selective_refresh' => false,
 		) );
