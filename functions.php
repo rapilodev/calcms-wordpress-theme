@@ -5,40 +5,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Eine Zeile je Player: "Name | URL". Ungültige Zeilen werden übersprungen.
-function calcms_radio_parse_streams( $text ) {
-	$streams = array();
-	foreach ( preg_split( '/\R/', (string) $text ) as $line ) {
-		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
-		$url   = esc_url_raw( end( $parts ), array( 'http', 'https' ) );
-		if ( '' === $url || ! preg_match( '#^https?://#i', end( $parts ) ) ) {
-			continue;
-		}
-		$label     = count( $parts ) > 1 ? sanitize_text_field( $parts[0] ) : '';
-		$streams[] = array( 'label' => '' !== $label ? $label : 'Live hören', 'url' => $url );
-	}
-	return $streams;
-}
-
-function calcms_radio_streams() {
-	return calcms_radio_parse_streams( get_theme_mod( 'calcms_radio_streams', '' ) );
-}
-
-function calcms_radio_customize( $wp_customize ) {
-	$wp_customize->add_section( 'calcms_radio_player', array( 'title' => 'Audio-Player', 'priority' => 80 ) );
-	$wp_customize->add_setting( 'calcms_radio_streams', array(
-		'default'           => '',
-		'sanitize_callback' => 'sanitize_textarea_field',
-	) );
-	$wp_customize->add_control( 'calcms_radio_streams', array(
-		'section'     => 'calcms_radio_player',
-		'type'        => 'textarea',
-		'label'       => 'Streams',
-		'description' => 'Eine Zeile je Player: Name | https://adresse. Leer lassen, um keinen Player zu zeigen.',
-	) );
-}
-add_action( 'customize_register', 'calcms_radio_customize' );
-
 // Logo: das Bild selbst ist die WordPress-Einstellung unter "Website-Identität"
 function calcms_radio_customize_logo( $wp_customize ) {
 	$wp_customize->add_setting( 'calcms_radio_invert_logo', array(
@@ -54,6 +20,38 @@ function calcms_radio_customize_logo( $wp_customize ) {
 	) );
 }
 add_action( 'customize_register', 'calcms_radio_customize_logo' );
+
+require_once get_template_directory() . '/inc/class-audio-player-widget.php';
+
+// Widget-Bereiche im Kopf, z. B. für den Audio-Player
+function calcms_radio_header_widgets() {
+	$areas = array(
+		'header-logo'  => 'Kopf: unter dem Logo',
+		'header-right' => 'Kopf: ganz rechts',
+	);
+	foreach ( $areas as $id => $name ) {
+		register_sidebar( array(
+			'name'          => $name,
+			'id'            => $id,
+			'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h2 class="screen-reader-text">',
+			'after_title'   => '</h2>',
+		) );
+	}
+	register_widget( 'Calcms_Radio_Player_Widget' );
+}
+add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
+
+// Bereich nur ausgeben, wenn die Widgets darin auch etwas anzeigen
+function calcms_radio_area( $id, $class ) {
+	ob_start();
+	dynamic_sidebar( $id );
+	$html = trim( ob_get_clean() );
+	if ( '' !== $html ) {
+		printf( '<div class="%s">%s</div>', esc_attr( $class ), $html );
+	}
+}
 
 function calcms_radio_setup() {
 	add_theme_support( 'title-tag' );
@@ -78,6 +76,15 @@ function calcms_radio_widgets() {
 		'before_widget' => '<section id="%1$s" class="widget %2$s">',
 		'after_widget'  => '</section>',
 		'before_title'  => '<h2 class="widget-title">',
+		'after_title'   => '</h2>',
+	) );
+	register_sidebar( array(
+		'name'          => 'Angeheftet (oben auf der Startseite)',
+		'id'            => 'pinned',
+		'description'   => 'Bleibt über den Beiträgen stehen. Leer lassen, um nichts anzuzeigen.',
+		'before_widget' => '<div id="%1$s" class="pinned-widget %2$s">',
+		'after_widget'  => '</div>',
+		'before_title'  => '<h2 class="entry-title">',
 		'after_title'   => '</h2>',
 	) );
 }

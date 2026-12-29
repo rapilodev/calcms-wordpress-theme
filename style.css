@@ -1,9 +1,8 @@
 /*
 Theme Name:        calcms-radio
-Theme URI:         https://piradio.de/
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Playern.
 Author:            Milan Chrobok
-Version:           1.0.0
+Version:           1.2.0
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -157,9 +156,8 @@ button, input[type="submit"] {
 .main-navigation li:hover > .sub-menu,
 .main-navigation li:focus-within > .sub-menu { display: flex; }
 
-.live-players { display: flex; flex-wrap: wrap; gap: .5rem; }
-/* ab zwei Playern eine eigene Zeile */
-.live-players:has(.live-player + .live-player) { order: 4; flex-basis: 100%; justify-content: flex-end; }
+.header-area { display: flex; flex-wrap: wrap; gap: .5rem; }
+.header-area-logo { margin-top: .5rem; }
 .live-player { display: inline-flex; align-items: stretch; gap: 1px; }
 .live-player .live-button { border-radius: 6px 0 0 6px; }
 .stream-link { display: inline-flex; align-items: center; padding: 0 .5rem; border-radius: 0 6px 6px 0; background: var(--accent); color: var(--accent-text); }
@@ -204,6 +202,9 @@ button, input[type="submit"] {
     font-size: .88rem;
 }
 
+.pinned { margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
+.pinned-widget:first-child > :first-child { margin-top: 0; }
+.pinned-widget:last-child > :last-child { margin-bottom: 0; }
 .site-main > article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .entry-header { margin-bottom: 1rem; }
 .entry-title, .page-title { margin: 0 0 .35rem; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
@@ -222,13 +223,6 @@ button, input[type="submit"] {
 .aligncenter { display: block; margin-inline: auto; }
 .wp-caption { max-width: 100%; }
 .wp-caption-text, figcaption { color: var(--muted); font-size: .8rem; }
-
-/* Player-Zeile im Slogan-Beitrag */
-.entry-content .flex-cols { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; font-family: inherit !important; }
-.entry-content .flex-cols br { display: none; }
-.entry-content .flex-cols .flex-rows1 { flex: 1 1 16rem; margin: 0; }
-.entry-content .flex-cols .flex-rows2 { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-width: 0; margin: 0; }
-.entry-content .flex-cols .flex-rows2 > * { margin: 0; }
 
 .widget { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .widget:last-child { border-bottom: 0; }
@@ -273,7 +267,6 @@ calcms-header { display: none; } /* "Jetzt" und Player übernimmt der Seitenkopf
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
     .live-button { padding: .4rem .6rem; font-size: .75rem; }
-    .live-players:has(.live-player + .live-player) { justify-content: flex-start; }
     .custom-logo { max-height: 32px; }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }

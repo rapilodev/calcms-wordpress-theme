@@ -1,4 +1,5 @@
 <?php get_header(); ?>
+<?php get_template_part( 'pinned' ); ?>
 
 <?php if ( is_search() ) : ?>
 	<h1 class="page-title">Suche: <?php echo esc_html( get_search_query() ); ?></h1>
