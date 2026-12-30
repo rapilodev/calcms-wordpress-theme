@@ -21,6 +21,23 @@ function calcms_radio_customize_logo( $wp_customize ) {
 }
 add_action( 'customize_register', 'calcms_radio_customize_logo' );
 
+// Höhe des Logos in Pixeln; die Breite folgt aus dem Seitenverhältnis
+function calcms_radio_logo_height( $value = null ) {
+	$height = absint( null === $value ? get_theme_mod( 'calcms_radio_logo_height', 36 ) : $value );
+	return $height ? min( 160, max( 16, $height ) ) : 36;
+}
+add_action( 'customize_register', function ( $wp_customize ) {
+	$wp_customize->add_setting( 'calcms_radio_logo_height', array( 'default' => 36, 'sanitize_callback' => 'calcms_radio_logo_height' ) );
+	$wp_customize->add_control( 'calcms_radio_logo_height', array(
+		'section'     => 'title_tagline',
+		'type'        => 'number',
+		'priority'    => 9,
+		'label'       => 'Höhe des Logos (Pixel)',
+		'description' => '16 bis 160. Auf schmalen Bildschirmen etwas kleiner.',
+		'input_attrs' => array( 'min' => 16, 'max' => 160, 'step' => 1 ),
+	) );
+} );
+
 require_once get_template_directory() . '/inc/visibility.php';
 require_once get_template_directory() . '/inc/virtual-page.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
@@ -111,6 +128,7 @@ function calcms_radio_assets() {
 
 	wp_enqueue_style( 'calcms', '/agenda/css/calcms.css', array(), calcms_radio_version( $root . '/agenda/css/calcms.css' ) );
 	wp_enqueue_style( 'calcms-radio', get_stylesheet_uri(), array( 'calcms' ), calcms_radio_version( $dir . '/style.css' ) );
+	wp_add_inline_style( 'calcms-radio', ':root { --logo-height: ' . calcms_radio_logo_height() . 'px; }' );
 
 	wp_enqueue_script( 'calcms-player', '/agenda/js/calcms-player.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-player.js' ), true );
 	wp_enqueue_script( 'calcms-widgets', '/agenda/js/calcms-widgets.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-widgets.js' ), true );

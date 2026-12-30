@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget "Audio-Stream-Player": ein Player je Stream, in jedem Widget-Bereich einsetzbar.
+ * Widget "calcms: Audio-Stream-Player": ein Player je Stream, in jedem Widget-Bereich einsetzbar.
  * Es gibt nur <calcms-audio-player> aus; Verhalten und Gestaltung kommen von calcms.
  */
 
@@ -12,7 +12,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 	const RUNNING = '/agenda/event/running/rds/';
 
 	public function __construct() {
-		parent::__construct( 'calcms_radio_player', 'Audio-Stream-Player', array(
+		parent::__construct( 'calcms_radio_player', 'calcms: Audio-Stream-Player', array(
 			'description'                 => 'Player für einen Audio-Stream, wahlweise mit der laufenden Sendung.',
 			'customize_selective_refresh' => false,
 		) );
