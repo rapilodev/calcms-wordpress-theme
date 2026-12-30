@@ -64,7 +64,7 @@ Widget areas for players:
 
 ### Header and footer
 
-On the programme page and `/calcms/` the header has no site search, so that it is not mistaken for the search for shows. A player in a header area is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
+The magnifier for the site search is the widget **calcms: Seitensuche**. The theme puts it into the header area on the right once; move or remove it there. By default it is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. Outside the header areas the widget shows a search field. A player in a header area is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
 
 ### Logo
 

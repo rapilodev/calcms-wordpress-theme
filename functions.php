@@ -42,6 +42,7 @@ require_once get_template_directory() . '/inc/visibility.php';
 require_once get_template_directory() . '/inc/virtual-page.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
+require_once get_template_directory() . '/inc/class-site-search-widget.php';
 
 // Widget-Bereiche im Kopf, z. B. für den Audio-Stream-Player
 function calcms_radio_header_widgets() {
@@ -66,6 +67,7 @@ function calcms_radio_header_widgets() {
 	register_widget( 'Calcms_Radio_Playlist_Widget' );
 	register_widget( 'Calcms_Radio_Comments_Widget' );
 	register_widget( 'Calcms_Radio_Now_Widget' );
+	register_widget( 'Calcms_Radio_Site_Search_Widget' );
 }
 add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
 
