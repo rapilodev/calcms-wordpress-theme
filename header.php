@@ -50,4 +50,5 @@
 	</header>
 
 	<div id="content" class="site-content">
+		<div class="site-column">
 		<main id="main" class="site-main">
