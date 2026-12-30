@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.19
+Version:           1.7.21
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -54,7 +54,7 @@ Text Domain:       calcms-radio
     --press: color-mix(in srgb, var(--accent) 22%, transparent);
     --calcms-hover: var(--hover);
     /* eine Rundung für Kästen, Knöpfe, Felder und Bilder; nur der Seitenrahmen ist runder */
-    --radius: 4px;
+    --radius: 6px;
     --calcms-radius: var(--radius);
     --calcms-link: var(--link);
     --calcms-accent: var(--accent);
@@ -191,7 +191,8 @@ calcms-audio-player::part(button) { text-transform: uppercase; }
 .header-area calcms-audio-player[now-url] { width: 18rem; }
 /* im Kopf ein weisser, umrandeter Knopf ohne den Link zur Stream-Adresse */
 .header-area-right { order: 1; margin-left: auto; }
-.site-header calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); }
+/* im Kopf wie eingegeben geschrieben, sonst wuerde aus MHz "MHZ" */
+.site-header calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); text-transform: none; }
 .site-header calcms-audio-player::part(link) { display: none; }
 /* solange calcms den Player nicht aufgebaut hat, bleibt ein Link */
 calcms-audio-player:not(:defined) > a { font-weight: 600; }
@@ -220,7 +221,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
     background: var(--soft);
     border-left: 1px solid var(--line);
     border-radius: 0 0 10px 0;
-    font-size: 1rem;
+    font-size: .875rem;
 }
 
 .pinned { margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -247,6 +248,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 
 .widget { margin-bottom: 1rem; padding-bottom: 1.125rem; border-bottom: 1px solid var(--line); }
 .widget:last-child { border-bottom: 0; }
+.sidebar .widget { padding-bottom: .75rem; }
 .widget-title { margin: 0 0 .6rem; color: var(--muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .widget ul { margin: 0; padding: 0; list-style: none; }
 .widget p { margin: 0 0 .75rem; }
@@ -280,6 +282,9 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
     .header-area calcms-audio-player::part(button) { padding: .4rem .6rem; }
+    /* Player, Lupe und Menüknopf bleiben in einer Zeile */
+    .header-area calcms-audio-player[now-url] { width: min(18rem, calc(100vw - 7rem)); }
+    .header-area-right { gap: .5rem; }
     .custom-logo { height: calc(var(--logo-height, 36px) * .9); }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }

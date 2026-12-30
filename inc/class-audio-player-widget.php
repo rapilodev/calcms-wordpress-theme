@@ -57,7 +57,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 			esc_attr( $label ),
 			'' === $now ? '' : ' now-url="' . esc_url( $now ) . '"',
 			esc_html( $label ),
-			$header ? ' icon="broadcast"' : ''
+			$header ? ' icon="circle"' : ''
 		);
 		echo $args['after_widget'];
 	}
