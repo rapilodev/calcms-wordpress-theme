@@ -21,6 +21,8 @@ function calcms_radio_customize_logo( $wp_customize ) {
 }
 add_action( 'customize_register', 'calcms_radio_customize_logo' );
 
+require_once get_template_directory() . '/inc/visibility.php';
+require_once get_template_directory() . '/inc/virtual-page.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
 
@@ -128,7 +130,7 @@ add_action( 'wp_enqueue_scripts', 'calcms_radio_assets' );
 add_filter( 'body_class', function ( $classes ) {
 	// eine Programmliste im Seiteninhalt erscheint erst in der schmalen Darstellung (calcms.css)
 	$classes[] = 'calcms-compact';
-	if ( is_active_sidebar( 'sidebar-1' ) ) {
+	if ( calcms_radio_has_sidebar() ) {
 		$classes[] = 'has-sidebar';
 	}
 	if ( get_theme_mod( 'calcms_radio_invert_logo', true ) ) {

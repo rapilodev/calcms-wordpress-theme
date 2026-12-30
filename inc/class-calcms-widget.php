@@ -6,12 +6,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// die Programmseite ist die Seite mit dem Titel "Programm"
-function calcms_radio_is_schedule() {
-	return is_singular() && 'Programm' === trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) );
-}
-
 abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
+	use Calcms_Radio_Visibility;
 
 	// Kennung des Widgets und ID, die calcms dem Baustein gibt; je Seite nur einmal
 	protected $element_id;
@@ -28,8 +24,7 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		// außerhalb der Programmseite erscheint nur die Programmliste
-		if ( 'calcms_list' !== $this->element_id && ! calcms_radio_is_schedule() ) {
+		if ( ! $this->visible( $instance ) ) {
 			return;
 		}
 		if ( isset( self::$used[ $this->element_id ] ) ) {
@@ -59,10 +54,12 @@ abstract class Calcms_Radio_Calcms_Widget extends WP_Widget {
 			esc_attr( $this->get_field_name( 'title' ) ),
 			esc_attr( isset( $instance['title'] ) ? $instance['title'] : '' )
 		);
+		$this->visibility_form( $instance );
 	}
 
 	public function update( $new_instance, $old_instance ) {
-		return array( 'title' => sanitize_text_field( isset( $new_instance['title'] ) ? $new_instance['title'] : '' ) );
+		return array( 'title' => sanitize_text_field( isset( $new_instance['title'] ) ? $new_instance['title'] : '' ) )
+			+ $this->visibility_update( $new_instance );
 	}
 }
 
@@ -113,6 +110,7 @@ class Calcms_Radio_List_Widget extends Calcms_Radio_Calcms_Widget {
 	}
 
 	public function __construct() {
+		$this->default_show = 'all';
 		parent::__construct( 'calcms_list', 'Programmliste', 'Die Sendungen des Tages.' );
 	}
 }
@@ -130,13 +128,19 @@ class Calcms_Radio_Search_Widget extends Calcms_Radio_Calcms_Widget {
 	}
 }
 
-// die laufende Sendung als Zeile, auf jeder Seite
+// die laufende Sendung als Zeile
 class Calcms_Radio_Now_Widget extends WP_Widget {
+	use Calcms_Radio_Visibility;
+
 	public function __construct() {
+		$this->default_show = 'all';
 		parent::__construct( 'calcms_now', 'calcms: Jetzt läuft', array( 'description' => 'Die laufende Sendung.' ) );
 	}
 
 	public function widget( $args, $instance ) {
+		if ( ! $this->visible( $instance ) ) {
+			return;
+		}
 		$attributes = '';
 		foreach ( array( 'studio_id' => 'studio-id', 'project_id' => 'project-id' ) as $key => $attribute ) {
 			if ( ! empty( $instance[ $key ] ) ) {
@@ -163,6 +167,7 @@ class Calcms_Radio_Now_Widget extends WP_Widget {
 				esc_attr( isset( $instance[ $key ] ) ? $instance[ $key ] : '' )
 			);
 		}
+		$this->visibility_form( $instance );
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -170,6 +175,6 @@ class Calcms_Radio_Now_Widget extends WP_Widget {
 		foreach ( array( 'studio_id', 'project_id' ) as $key ) {
 			$instance[ $key ] = empty( $new_instance[ $key ] ) ? '' : absint( $new_instance[ $key ] );
 		}
-		return $instance;
+		return $instance + $this->visibility_update( $new_instance );
 	}
 }
