@@ -62,6 +62,10 @@ Widget areas for players:
 | Seitenleiste | Sidebar |
 | Angeheftet | Above the posts on the front page |
 
+### Header and footer
+
+On the programme page and `/calcms/` the header has no site search, so that it is not mistaken for the search for shows. A player in a header area is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
+
 ### Logo
 
 Set the image and its height (16 to 160 pixels, default 36) under **Appearance → Customize → Site Identity**. The width follows from the image; on narrow screens the logo is slightly smaller.

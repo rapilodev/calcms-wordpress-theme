@@ -33,10 +33,14 @@
 			</nav>
 		<?php endif; ?>
 
-		<button type="button" class="search-toggle" aria-expanded="false" aria-controls="header-search">
-			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-			<span class="screen-reader-text">Suche</span>
-		</button>
+		<?php // auf der Programmseite nur die Sendungssuche, die Seitensuche wäre mit ihr zu verwechseln ?>
+		<?php $site_search = ! calcms_radio_is_schedule(); ?>
+		<?php if ( $site_search ) : ?>
+			<button type="button" class="search-toggle" aria-expanded="false" aria-controls="header-search">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+				<span class="screen-reader-text">Suche</span>
+			</button>
+		<?php endif; ?>
 		<?php if ( has_nav_menu( 'primary' ) ) : ?>
 			<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-navigation">
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -46,7 +50,9 @@
 
 		<?php calcms_radio_area( 'header-right', 'header-area header-area-right' ); ?>
 
-		<div id="header-search" class="header-search"><?php get_search_form(); ?></div>
+		<?php if ( $site_search ) : ?>
+			<div id="header-search" class="header-search"><?php get_search_form(); ?></div>
+		<?php endif; ?>
 	</header>
 
 	<div id="content" class="site-content">

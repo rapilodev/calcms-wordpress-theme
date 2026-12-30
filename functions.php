@@ -79,6 +79,23 @@ function calcms_radio_area( $id, $class ) {
 	}
 }
 
+// Adresse => Titel der veröffentlichten Seiten für Impressum und Datenschutz
+function calcms_radio_legal_links() {
+	$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+	$pages   = array(
+		get_page_by_path( 'impressum' ),
+		$privacy ? get_post( $privacy ) : null,
+		get_page_by_path( 'datenschutz' ),
+	);
+	$links = array();
+	foreach ( $pages as $page ) {
+		if ( $page && 'publish' === $page->post_status ) {
+			$links[ get_permalink( $page ) ] = get_the_title( $page );
+		}
+	}
+	return $links;
+}
+
 function calcms_radio_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );

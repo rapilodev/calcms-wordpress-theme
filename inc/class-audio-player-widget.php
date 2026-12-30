@@ -48,14 +48,16 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		}
 		$label = empty( $instance['label'] ) ? 'Live hören' : $instance['label'];
 		$now   = self::running_url( $instance );
+		$header = isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' );
 		echo $args['before_widget'];
 		// der Link im Element bleibt sichtbar, solange kein Skript den Player aufbaut
 		printf(
-			'<calcms-audio-player src="%1$s" label="%2$s"%3$s><a href="%1$s">%4$s</a></calcms-audio-player>',
+			'<calcms-audio-player src="%1$s" label="%2$s"%3$s%5$s><a href="%1$s">%4$s</a></calcms-audio-player>',
 			esc_url( $url ),
 			esc_attr( $label ),
 			'' === $now ? '' : ' now-url="' . esc_url( $now ) . '"',
-			esc_html( $label )
+			esc_html( $label ),
+			$header ? ' icon="broadcast"' : ''
 		);
 		echo $args['after_widget'];
 	}
