@@ -7,6 +7,8 @@ A lean, standalone WordPress theme for radio stations using calcms. No parent th
 ## Features
 
 - Card layout with header navigation, stream players, search and sidebar
+- Header editable in the site editor (optional)
+- SVG logo from the media library
 - Schedule list with a highlighted live show
 - Light and dark mode, following the device setting
 - Responsive down to smartphone width
@@ -37,6 +39,7 @@ Everything here is optional. What is not configured does not appear.
 
 | Where | What |
 |---|---|
+| Appearance → Patterns → template part **Kopf** | Arrange the header freely (see below) |
 | Appearance → Menus | Locations: main menu, header right (e.g. an "English" link), footer |
 | Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search, running show |
 | Appearance → Widgets → Angeheftet | Content pinned above the posts on the front page (any blocks) |
@@ -66,9 +69,23 @@ Widget areas for players:
 
 The magnifier for the site search is the widget **calcms: Seitensuche**. The theme puts it into the header area on the right once; move or remove it there. By default it is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. Outside the header areas the widget shows a search field. A player in a header area is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
 
+### Editing the header
+
+Open **Appearance → Patterns**, then the template part **Kopf** (header). It starts with your logo or site title, the menus of the locations *main menu* and *header right*, and the widgets of the two header areas with their settings. Move, add and align blocks as you like; the calcms widgets (player, search, …) are added with the block **Legacy Widget**, navigation and logo with **Navigation** and **Site Logo**.
+
+Nothing changes on the website until you save. From then on:
+
+- The header comes from this template part. The widget areas *Kopf: …* and the menu locations no longer affect it: edit menus in the Navigation block and widgets in the template part.
+- The Navigation block collapses into its own menu button below 600 pixels.
+- A logo width set in the Site Logo block applies; without it, the logo height from the site identity applies.
+
+**Reset** in the editor (menu ⋮ of the template part) brings back the header with menus and widget areas. The template part belongs to the installed theme folder.
+
 ### Logo
 
-Set the image and its height (16 to 160 pixels, default 36) under **Appearance → Customize → Site Identity**. The width follows from the image; on narrow screens the logo is slightly smaller.
+Choose the image and its height (16 to 160 pixels, default 36) under **Appearance → Customize → Site Identity**. The width follows from the image; on narrow screens the logo is slightly smaller. When WordPress offers to crop an SVG, choose **Skip cropping**.
+
+**SVG** files can be uploaded to the media library by administrators. Scripts, event handlers, animations, links and references to other files are removed on upload; files that cannot be read as SVG are rejected. An SVG used as an image does not inherit the page's colours or fonts: convert text to paths, and switch off *Logo im Nachtmodus invertieren* for a coloured logo.
 
 ### calcms widgets
 
@@ -106,6 +123,8 @@ Colours and font of the calcms parts follow the theme through the `--calcms-*` v
 | `inc/class-audio-player-widget.php` | Audio stream player widget and shortcode |
 | `inc/class-calcms-widget.php` | Schedule list, calendar, upcoming shows, comments and running show widgets |
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
+| `parts/header.html`, `inc/block-header.php` | Header as a template part for the site editor |
+| `inc/svg-upload.php` | SVG uploads |
 | `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
 | `assets/js/theme.js` | Menu and search toggle |
 | `assets/fonts/` | Inter (SIL Open Font License 1.1) |

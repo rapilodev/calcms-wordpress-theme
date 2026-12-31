@@ -40,6 +40,8 @@ add_action( 'customize_register', function ( $wp_customize ) {
 
 require_once get_template_directory() . '/inc/visibility.php';
 require_once get_template_directory() . '/inc/virtual-page.php';
+require_once get_template_directory() . '/inc/block-header.php';
+require_once get_template_directory() . '/inc/svg-upload.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
 require_once get_template_directory() . '/inc/class-site-search-widget.php';
@@ -54,6 +56,7 @@ function calcms_radio_header_widgets() {
 		register_sidebar( array(
 			'name'          => $name,
 			'id'            => $id,
+			'description'   => 'Gilt, solange der Kopf nicht im Website-Editor gespeichert ist.',
 			'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
 			'after_widget'  => '</div>',
 			'before_title'  => '<h2 class="screen-reader-text">',

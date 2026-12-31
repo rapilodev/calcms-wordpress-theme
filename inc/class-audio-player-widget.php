@@ -8,9 +8,8 @@ defined( 'ABSPATH' ) || exit;
 
 class Calcms_Radio_Player_Widget extends WP_Widget {
 
-	// die laufende Sendung dieser calcms-Installation: als Name, für die Leiste mit Zeiten als JSON
-	const RUNNING      = '/agenda/event/running/rds/';
-	const RUNNING_JSON = '/agenda/event/running/json/';
+	// die laufende Sendung dieser calcms-Installation
+	const RUNNING = '/agenda/event/running/json/';
 
 	// Werte für das Attribut float
 	const POSITIONS = array(
@@ -61,11 +60,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		if ( ! $show ) {
 			return '';
 		}
-		if ( '' !== $now ) {
-			return $now;
-		}
-		$bar = ! empty( $instance['bar'] ) || ! empty( $instance['float'] );
-		return $bar ? self::RUNNING_JSON : self::RUNNING;
+		return '' === $now ? self::RUNNING : $now;
 	}
 
 	// ohne gültige Adresse erscheint nichts
@@ -76,7 +71,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		}
 		$label = empty( $instance['label'] ) ? 'Live hören' : $instance['label'];
 		$now   = self::running_url( $instance );
-		$header = isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' );
+		$header = calcms_radio_in_header( $args );
 		echo $args['before_widget'];
 		// der Link im Element bleibt sichtbar, solange kein Skript den Player aufbaut
 		printf(
@@ -130,7 +125,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 			);
 		}
 		$now = isset( $instance['now'] ) ? $instance['now'] : '';
-		$this->checkbox( 'bar', 'als Leiste anzeigen', ! empty( $instance['bar'] ) );
+		$this->checkbox( 'bar', 'an Ort und Stelle als Leiste statt als Knopf', ! empty( $instance['bar'] ) );
 		$this->checkbox( 'live', 'Kennzeichen „LIVE“ in der Leiste', ! empty( $instance['live'] ) );
 		$float = self::position( isset( $instance['float'] ) ? $instance['float'] : '' );
 		printf( '<p><label for="%1$s">Beim Wegrollen als Leiste schweben</label><select class="widefat" id="%1$s" name="%2$s">', esc_attr( $this->get_field_id( 'float' ) ), esc_attr( $this->get_field_name( 'float' ) ) );
@@ -151,9 +146,8 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 			esc_attr( $now )
 		);
 		printf(
-			'<p class="description">Leer gilt <code>%1$s</code>, als Leiste oder schwebend <code>%2$s</code>. Zeiten und Fortschritt gibt es nur mit einer JSON-Adresse. Weitere Angaben sind möglich, zum Beispiel <code>%2$s?studio_id=2</code> oder <code>%2$s?project_id=1</code>, oder eine andere calcms-Installation: <code>https://example.org%2$s</code></p>',
-			esc_html( self::RUNNING ),
-			esc_html( self::RUNNING_JSON )
+			'<p class="description">Leer gilt <code>%1$s</code>. Möglich sind zum Beispiel <code>%1$s?studio_id=2</code>, <code>%1$s?project_id=1</code> oder eine andere calcms-Installation: <code>https://example.org%1$s</code>. Zeiten und Fortschritt zeigt die Leiste nur mit einer JSON-Adresse.</p>',
+			esc_html( self::RUNNING )
 		);
 	}
 

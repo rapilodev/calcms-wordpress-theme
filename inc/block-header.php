@@ -1,0 +1,150 @@
+<?php
+/**
+ * Kopf als Template-Teil, bearbeitbar im Website-Editor (parts/header.html).
+ * Solange er dort nicht gespeichert ist, gilt der Kopf aus header.php mit Menüs und Widget-Bereichen;
+ * "Zurücksetzen" im Editor führt dorthin zurück.
+ * Ausgangsstand im Editor sind die eingerichteten Menüs, das Logo und die Widgets der Kopfbereiche.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+class Calcms_Radio_Header {
+	// während der Kopf aus dem Template-Teil entsteht: Widgets darin verhalten sich wie in den Kopfbereichen
+	public static $rendering = false;
+}
+
+// die Widget-Vorschau des Website-Editors: dort wird nur der Kopf bearbeitet
+add_filter( 'rest_request_before_callbacks', function ( $response, $handler, $request ) {
+	if ( preg_match( '#^/wp/v2/widget-types/[^/]+/render#', $request->get_route() ) ) {
+		Calcms_Radio_Header::$rendering = true;
+		add_filter( 'body_class', function ( $classes ) {
+			$classes[] = 'is-block-header';
+			return $classes;
+		} );
+	}
+	return $response;
+}, 10, 3 );
+
+// steht ein Widget im Kopf?
+function calcms_radio_in_header( $args ) {
+	return Calcms_Radio_Header::$rendering || ( isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' ) );
+}
+
+// HTML des gespeicherten Kopfes, sonst ''
+function calcms_radio_block_header() {
+	$part = get_block_template( get_stylesheet() . '//header', 'wp_template_part' );
+	if ( ! $part || 'custom' !== $part->source || '' === trim( $part->content ) ) {
+		return '';
+	}
+	Calcms_Radio_Header::$rendering = true;
+	$html = do_shortcode( do_blocks( $part->content ) );
+	Calcms_Radio_Header::$rendering = false;
+	return $html;
+}
+
+function calcms_radio_group( $layout, $content ) {
+	return '' === $content ? '' : sprintf(
+		"<!-- wp:group %s -->\n<div class=\"wp-block-group\">%s</div>\n<!-- /wp:group -->\n",
+		wp_json_encode( array( 'layout' => array( 'type' => 'flex' ) + $layout ) ),
+		$content
+	);
+}
+
+// die Widgets eines Kopfbereichs als Blöcke, mit ihren Einstellungen
+function calcms_radio_widget_blocks( $area ) {
+	global $wp_widget_factory;
+	$areas  = wp_get_sidebars_widgets();
+	$blocks = '';
+	foreach ( isset( $areas[ $area ] ) ? (array) $areas[ $area ] : array() as $id ) {
+		if ( ! preg_match( '/^(.+)-(\d+)$/', $id, $match ) ) {
+			continue;
+		}
+		$settings = get_option( 'widget_' . $match[1] );
+		if ( ! isset( $settings[ $match[2] ] ) ) {
+			continue;
+		}
+		$instance = $settings[ $match[2] ];
+		if ( 'block' === $match[1] ) {
+			$blocks .= isset( $instance['content'] ) ? $instance['content'] . "\n" : '';
+		} elseif ( $wp_widget_factory->get_widget_object( $match[1] ) ) {
+			// so speichert auch der Block "Legacy-Widget" seine Einstellungen
+			$data    = serialize( $instance );
+			$blocks .= '<!-- wp:legacy-widget ' . wp_json_encode( array(
+				'idBase'   => $match[1],
+				'instance' => array( 'encoded' => base64_encode( $data ), 'hash' => wp_hash( $data ) ),
+			) ) . " /-->\n";
+		}
+	}
+	return $blocks;
+}
+
+// ein Menü der alten Menüverwaltung als Navigationsblock
+function calcms_radio_navigation_block( $location, $attributes ) {
+	$locations = get_nav_menu_locations();
+	$menu      = isset( $locations[ $location ] ) ? wp_get_nav_menu_object( $locations[ $location ] ) : false;
+	if ( ! $menu || ! class_exists( 'WP_Classic_To_Block_Menu_Converter' ) ) {
+		return '';
+	}
+	$links = WP_Classic_To_Block_Menu_Converter::convert( $menu );
+	if ( ! is_string( $links ) || '' === $links ) {
+		return '';
+	}
+	return '<!-- wp:navigation ' . wp_json_encode( $attributes ) . " -->\n" . $links . "\n<!-- /wp:navigation -->\n";
+}
+
+function calcms_radio_default_header() {
+	$brand   = has_custom_logo() ? "<!-- wp:site-logo /-->\n" : "<!-- wp:site-title {\"level\":0} /-->\n";
+	$widgets = calcms_radio_widget_blocks( 'header-logo' );
+	if ( '' !== $widgets ) {
+		$brand = calcms_radio_group( array( 'orientation' => 'vertical' ), $brand . $widgets );
+	}
+	$left  = $brand . calcms_radio_navigation_block( 'primary', array( 'ariaLabel' => 'Hauptmenü' ) );
+	$right = calcms_radio_navigation_block( 'extra', array( 'ariaLabel' => 'Weitere Links', 'overlayMenu' => 'never' ) )
+		. calcms_radio_widget_blocks( 'header-right' );
+	return calcms_radio_group(
+		array( 'flexWrap' => 'wrap', 'justifyContent' => 'space-between' ),
+		calcms_radio_group( array( 'flexWrap' => 'wrap' ), $left ) . calcms_radio_group( array( 'flexWrap' => 'wrap' ), $right )
+	);
+}
+
+// Name, Bereich und Ausgangsstand des Template-Teils
+function calcms_radio_header_part( $part ) {
+	if ( $part && 'header' === $part->slug && get_stylesheet() === $part->theme ) {
+		$part->title = 'Kopf';
+		$part->area  = 'header';
+		if ( 'theme' === $part->source ) {
+			$part->content = calcms_radio_default_header();
+		}
+	}
+	return $part;
+}
+add_filter( 'get_block_file_template', function ( $part, $id, $type ) {
+	return 'wp_template_part' === $type ? calcms_radio_header_part( $part ) : $part;
+}, 10, 3 );
+add_filter( 'get_block_templates', function ( $parts, $query, $type ) {
+	return 'wp_template_part' === $type ? array_map( 'calcms_radio_header_part', $parts ) : $parts;
+}, 10, 3 );
+
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'block-template-parts' );
+} );
+
+// die Widgets (Player, Suche, …) auch im Website-Editor anbieten
+add_action( 'enqueue_block_editor_assets', function () {
+	$screen = get_current_screen();
+	if ( $screen && 'site-editor' === $screen->id && current_user_can( 'edit_theme_options' ) ) {
+		wp_enqueue_script( 'wp-widgets' );
+		wp_add_inline_script( 'wp-widgets', 'wp.widgets.registerLegacyWidgetBlock();' );
+		wp_enqueue_style( 'wp-widgets' );
+	}
+} );
+
+// Farben und Schrift des Themes auch auf der Arbeitsfläche des Website-Editors
+add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
+	if ( isset( $context->name ) && 'core/edit-site' === $context->name ) {
+		$css = (string) file_get_contents( get_stylesheet_directory() . '/style.css' );
+		$css = str_replace( 'url("assets/', 'url("' . get_stylesheet_directory_uri() . '/assets/', $css );
+		$settings['styles'][] = array( 'css' => $css . ' .editor-styles-wrapper { background: var(--bg); padding: 1rem 2rem; }' );
+	}
+	return $settings;
+}, 10, 2 );

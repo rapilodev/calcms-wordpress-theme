@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.25
+Version:           1.7.26
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -151,7 +151,9 @@ button, input[type="submit"] {
     padding: 1rem 2rem;
     border-bottom: 1px solid var(--line);
 }
-.custom-logo { display: block; width: auto; height: var(--logo-height, 36px); object-fit: contain; object-position: left; }
+.custom-logo { display: block; object-fit: contain; object-position: left; }
+/* die Höhe aus "Website-Identität"; im Logo-Block gilt stattdessen eine dort eingestellte Breite */
+.site-branding .custom-logo, .wp-block-site-logo.is-default-size .custom-logo { width: auto; height: var(--logo-height, 36px); }
 .site-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
 
 .main-navigation { margin-right: auto; }
@@ -188,15 +190,15 @@ button, input[type="submit"] {
 .player-shortcode, .widget calcms-audio-player { max-width: 100%; }
 calcms-audio-player::part(button) { text-transform: uppercase; }
 /* im Kopf braucht die Sendungsanzeige eine Breite */
-.header-area calcms-audio-player[now-url] { width: 18rem; }
+:is(.header-area, .is-block-header) calcms-audio-player[now-url] { width: 18rem; }
 /* die Leiste braucht fuer Zeiten und Fortschritt mehr Platz */
 /* 100% ginge hier ins Leere: der Widget-Bereich im Kopf richtet sich nach dem Player */
-.header-area calcms-audio-player[bar] { width: min(32rem, calc(100vw - 4rem)); }
+:is(.header-area, .is-block-header) calcms-audio-player[bar] { width: min(32rem, calc(100vw - 4rem)); }
 /* im Kopf ein weisser, umrandeter Knopf ohne den Link zur Stream-Adresse */
 .header-area-right { order: 1; margin-left: auto; }
 /* im Kopf wie eingegeben geschrieben, sonst wuerde aus MHz "MHZ" */
-.site-header calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); text-transform: none; }
-.site-header calcms-audio-player::part(link) { display: none; }
+:is(.site-header, .is-block-header) calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); text-transform: none; }
+:is(.site-header, .is-block-header) calcms-audio-player::part(link) { display: none; }
 /* solange calcms den Player nicht aufgebaut hat, bleibt ein Link */
 calcms-audio-player:not(:defined) > a { font-weight: 600; }
 
@@ -212,6 +214,35 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .search-form { display: flex; gap: .5rem; }
 .search-form label { flex: 1; }
 .search-field { width: 100%; }
+
+/* ---------- Kopf aus dem Website-Editor ---------- */
+.site-header.is-block-header { display: block; }
+:is(.is-block-header, .editor-styles-wrapper) .wp-block-group.is-layout-flex { gap: .5rem 1.5rem; }
+:is(.is-block-header, .editor-styles-wrapper) .widget { margin: 0; padding: 0; border: 0; }
+:is(.is-block-header, .editor-styles-wrapper) .wp-block-site-title { margin: 0; font-size: 1.4rem; font-weight: 700; }
+:is(.is-block-header, .editor-styles-wrapper) .wp-block-site-title a { color: var(--text); }
+:is(.is-block-header, .editor-styles-wrapper) .wp-block-site-logo { margin: 0; line-height: 0; }
+.is-block-header .header-search { margin-top: .75rem; }
+.is-block-header .wp-block-navigation { font-size: .95rem; }
+.is-block-header .wp-block-navigation-item__content { border-radius: var(--radius); }
+.is-block-header .wp-block-navigation a.wp-block-navigation-item__content { padding: .35rem .5rem; margin-inline: -.25rem; text-decoration: none; }
+.is-block-header .wp-block-navigation a.wp-block-navigation-item__content:hover { background: var(--hover); }
+.is-block-header .wp-block-navigation a.wp-block-navigation-item__content:active { background: var(--press); }
+.is-block-header .current-menu-item > a { font-weight: 700; }
+/* WordPress legt Untermenü und ausgeklapptes Menü weiß an; ohne eigene Farbwahl gelten die des Themes */
+.is-block-header .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container { background-color: var(--bg); border-color: var(--line); border-radius: var(--radius); color: var(--text); }
+.is-block-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open { background-color: var(--bg); color: var(--text); }
+.is-block-header .wp-block-navigation__responsive-container-open, .is-block-header .wp-block-navigation__responsive-container-close { background: none; border: 0; padding: .35rem; }
+/* ohne theme.json setzt WordPress im ausgeklappten Menü keinen Abstand zum Rand */
+.is-block-header .wp-block-navigation__responsive-container.is-menu-open { padding: 1rem 1.25rem; }
+/* unter 600px klappt der Navigationsblock ein: dann fließen die Zeilen zusammen, der Menüknopf steht am Ende */
+@media (max-width: 599px) {
+    .is-block-header > .wp-block-group > .wp-block-group:not(.is-vertical) { display: contents; }
+    .is-block-header .wp-block-group.is-layout-flex { gap: .5rem; }
+    .is-block-header .widget_calcms_radio_player { flex: 1 1 calc(100% - 7rem); min-width: 0; }
+    .is-block-header .widget_calcms_radio_player calcms-audio-player { width: 100%; }
+    .is-block-header .wp-block-navigation:has(.wp-block-navigation__responsive-container-open) { order: 3; }
+}
 
 /* ---------- Inhalt und Seitenleiste ---------- */
 .site-content { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -284,11 +315,11 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 }
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
-    .header-area calcms-audio-player::part(button) { padding: .4rem .6rem; }
+    :is(.header-area, .is-block-header) calcms-audio-player::part(button) { padding: .4rem .6rem; }
     /* Player, Lupe und Menüknopf bleiben in einer Zeile */
-    .header-area calcms-audio-player[now-url] { width: min(18rem, calc(100vw - 7rem)); }
+    :is(.header-area, .is-block-header) calcms-audio-player[now-url] { width: min(18rem, calc(100vw - 7rem)); }
     .header-area-right { gap: .5rem; }
-    .custom-logo { height: calc(var(--logo-height, 36px) * .9); }
+    .site-branding .custom-logo, .wp-block-site-logo.is-default-size .custom-logo { height: calc(var(--logo-height, 36px) * .9); }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }
     .js .main-navigation.is-open { display: block; }

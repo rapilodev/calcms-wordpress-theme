@@ -22,7 +22,7 @@ class Calcms_Radio_Site_Search_Widget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		$header = isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' );
+		$header = calcms_radio_in_header( $args );
 		if ( ! $this->visible( $instance ) || ( $header && self::$toggle ) ) {
 			return;
 		}
