@@ -179,6 +179,56 @@ function calcms_radio_version( $file ) {
 	return file_exists( $file ) ? (string) filemtime( $file ) : null;
 }
 
+// einstellbare Farben der calcms-Bausteine: Variable => Bezeichnung
+const CALCMS_RADIO_COLORS = array(
+	'text'        => 'Text',
+	'muted'       => 'Nebentext',
+	'link'        => 'Links',
+	'accent'      => 'Akzent',
+	'accent-text' => 'Text auf Akzent',
+	'surface'     => 'Fläche von Player und Knöpfen',
+	'card'        => 'Fläche der Sendungen',
+	'soft'        => 'Getönte Fläche',
+	'line'        => 'Linien',
+	'live'        => 'LIVE-Markierung',
+);
+
+add_action( 'customize_register', function ( $wp_customize ) {
+	foreach ( array( 'light' => 'hell', 'dark' => 'dunkel' ) as $mode => $name ) {
+		$section = 'calcms_radio_colors_' . $mode;
+		$wp_customize->add_section( $section, array(
+			'title'       => 'calcms-Farben (' . $name . ')',
+			'priority'    => 91,
+			'description' => 'Ohne Auswahl gilt die Farbe des Themes bzw. von calcms.',
+		) );
+		foreach ( CALCMS_RADIO_COLORS as $key => $label ) {
+			$id = 'calcms_radio_color_' . $mode . '_' . $key;
+			$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
+			$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, array( 'section' => $section, 'label' => $label ) ) );
+		}
+	}
+} );
+
+// die gewählten Farben als --calcms-*; hell und dunkel getrennt, damit keine in den anderen Modus durchschlägt
+function calcms_radio_color_css() {
+	$css = '';
+	foreach ( array( 'light' => 'not all and (prefers-color-scheme: dark)', 'dark' => '(prefers-color-scheme: dark)' ) as $mode => $media ) {
+		$rules = '';
+		foreach ( array_keys( CALCMS_RADIO_COLORS ) as $key ) {
+			$color = sanitize_hex_color( get_theme_mod( 'calcms_radio_color_' . $mode . '_' . $key, '' ) );
+			if ( ! $color ) {
+				continue;
+			}
+			$rules .= '--calcms-' . $key . ': ' . $color . ';';
+			if ( 'accent' === $key ) {
+				$rules .= '--calcms-hover: color-mix(in srgb, ' . $color . ' 12%, transparent);';
+			}
+		}
+		$css .= '' === $rules ? '' : '@media ' . $media . ' { :root {' . $rules . '} }';
+	}
+	return $css;
+}
+
 function calcms_radio_assets() {
 	$dir  = get_stylesheet_directory();
 	$uri  = get_stylesheet_directory_uri();
@@ -187,6 +237,7 @@ function calcms_radio_assets() {
 	wp_enqueue_style( 'calcms', '/agenda/css/calcms.css', array(), calcms_radio_version( $root . '/agenda/css/calcms.css' ) );
 	wp_enqueue_style( 'calcms-radio', get_stylesheet_uri(), array( 'calcms' ), calcms_radio_version( $dir . '/style.css' ) );
 	wp_add_inline_style( 'calcms-radio', ':root { --logo-height: ' . calcms_radio_logo_height() . 'px; }' );
+	wp_add_inline_style( 'calcms-radio', calcms_radio_color_css() );
 
 	wp_enqueue_script( 'calcms-player', '/agenda/js/calcms-player.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-player.js' ), true );
 	wp_enqueue_script( 'calcms-widgets', '/agenda/js/calcms-widgets.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-widgets.js' ), true );
