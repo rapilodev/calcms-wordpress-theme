@@ -46,7 +46,7 @@ Everything here is optional. What is not configured does not appear.
 | Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search, running show |
 | Appearance → Widgets → Angeheftet | Content pinned above the posts on the front page (any blocks) |
 | Appearance → Customize → Colors | One accent colour for links, highlights and calcms, light and dark |
-| Appearance → Customize → calcms-Farben (erweitert) | Colours of the calcms components, separately for light and dark mode. Empty follows the theme. The player button in the header keeps the theme colours |
+| Appearance → Customize → calcms-Farben (erweitert) | Colours of the calcms components, separately for light and dark mode. Empty follows the theme. The player button in the header keeps the theme colours; its play triangle uses the accent colour |
 | Appearance → Customize → Site Identity | Logo, and whether to invert it in dark mode (on by default). Without a logo the site title is shown |
 | Appearance → Widgets → calcms: Audio-Stream-Player | Stream players (see below) |
 

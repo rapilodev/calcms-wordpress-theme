@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.36
+Version:           1.7.37
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -196,6 +196,8 @@ calcms-audio-player::part(button) { text-transform: uppercase; }
 /* im Kopf wie eingegeben geschrieben, sonst wuerde aus MHz "MHZ" */
 :is(.site-header, .is-block-header) calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); text-transform: none; }
 :is(.site-header, .is-block-header) calcms-audio-player::part(link) { display: none; }
+/* das Abspielzeichen im weissen Knopf in der Akzentfarbe */
+:is(.site-header, .is-block-header) calcms-audio-player[icon="circle"]::part(button)::before { color: var(--calcms-accent); }
 /* solange calcms den Player nicht aufgebaut hat, bleibt ein Link */
 calcms-audio-player:not(:defined) > a { font-weight: 600; }
 
