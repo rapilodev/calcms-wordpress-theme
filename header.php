@@ -25,7 +25,6 @@ $calcms_header = calcms_radio_block_header();
 		<?php elseif ( '' !== get_bloginfo( 'name' ) ) : ?>
 			<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
 		<?php endif; ?>
-		<?php calcms_radio_area( 'header-logo', 'header-area header-area-logo' ); ?>
 		<?php $brand = trim( ob_get_clean() ); ?>
 		<?php if ( '' !== $brand ) : ?>
 			<div class="site-branding"><?php echo $brand; ?></div>

@@ -48,23 +48,17 @@ require_once get_template_directory() . '/inc/class-calcms-widget.php';
 require_once get_template_directory() . '/inc/class-site-search-widget.php';
 require_once get_template_directory() . '/inc/setup.php';
 
-// Widget-Bereiche im Kopf, z. B. für den Audio-Stream-Player
+// Widget-Bereich im Kopf, z. B. für den Audio-Stream-Player
 function calcms_radio_header_widgets() {
-	$areas = array(
-		'header-logo'  => 'Kopf: unter dem Logo',
-		'header-right' => 'Kopf: ganz rechts',
-	);
-	foreach ( $areas as $id => $name ) {
-		register_sidebar( array(
-			'name'          => $name,
-			'id'            => $id,
-			'description'   => 'Gilt, solange der Kopf nicht im Website-Editor gespeichert ist.',
-			'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
-			'after_widget'  => '</div>',
-			'before_title'  => '<h2 class="screen-reader-text">',
-			'after_title'   => '</h2>',
-		) );
-	}
+	register_sidebar( array(
+		'name'          => 'Kopf: ganz rechts',
+		'id'            => 'header-right',
+		'description'   => 'Gilt, solange der Kopf nicht im Website-Editor gespeichert ist.',
+		'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
+		'after_widget'  => '</div>',
+		'before_title'  => '<h2 class="screen-reader-text">',
+		'after_title'   => '</h2>',
+	) );
 	register_widget( 'Calcms_Radio_Player_Widget' );
 	register_widget( 'Calcms_Radio_Search_Widget' );
 	register_widget( 'Calcms_Radio_List_Widget' );

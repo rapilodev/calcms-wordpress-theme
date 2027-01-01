@@ -33,12 +33,10 @@ add_action( 'init', function () {
 			'primary' => 'Hauptmenü (wirkt nicht: Kopf wird im Editor gestaltet)',
 			'extra'   => 'Kopf rechts (wirkt nicht: Kopf wird im Editor gestaltet)',
 		) );
-		foreach ( array( 'header-logo', 'header-right' ) as $id ) {
-			if ( isset( $wp_registered_sidebars[ $id ] ) ) {
-				// der Widget-Editor zeigt nur den Namen ohne Aufklappen
-				$wp_registered_sidebars[ $id ]['name']       .= ' (wirkt nicht)';
-				$wp_registered_sidebars[ $id ]['description'] = 'Wirkt nicht: Der Kopf ist im Editor gespeichert. Ändern unter Design → Vorlagen → Kopf, oder dort zurücksetzen.';
-			}
+		if ( isset( $wp_registered_sidebars['header-right'] ) ) {
+			// der Widget-Editor zeigt ohne Aufklappen nur den Namen
+			$wp_registered_sidebars['header-right']['name']       .= ' (wirkt nicht)';
+			$wp_registered_sidebars['header-right']['description'] = 'Wirkt nicht: Der Kopf ist im Editor gespeichert. Ändern unter Design → Vorlagen → Kopf, oder dort zurücksetzen.';
 		}
 	}
 	if ( calcms_radio_is_saved( 'footer' ) ) {

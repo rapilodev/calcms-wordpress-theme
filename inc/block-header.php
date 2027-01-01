@@ -94,10 +94,6 @@ function calcms_radio_navigation_block( $location, $attributes ) {
 
 function calcms_radio_default_header() {
 	$brand   = has_custom_logo() ? "<!-- wp:site-logo /-->\n" : "<!-- wp:site-title {\"level\":0} /-->\n";
-	$widgets = calcms_radio_widget_blocks( 'header-logo' );
-	if ( '' !== $widgets ) {
-		$brand = calcms_radio_group( array( 'orientation' => 'vertical' ), $brand . $widgets );
-	}
 	$left  = $brand . calcms_radio_navigation_block( 'primary', array( 'ariaLabel' => 'Hauptmenü' ) );
 	$right = calcms_radio_navigation_block( 'extra', array( 'ariaLabel' => 'Weitere Links', 'overlayMenu' => 'never' ) )
 		. calcms_radio_widget_blocks( 'header-right' );

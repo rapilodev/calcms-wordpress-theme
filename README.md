@@ -64,18 +64,17 @@ Widget areas for players:
 
 | Area | Position |
 |---|---|
-| Kopf: unter dem Logo | Below the logo |
 | Kopf: ganz rechts | Far right in the header |
 | Seitenleiste | Sidebar |
 | Angeheftet | Above the posts on the front page |
 
 ### Header and footer
 
-The magnifier for the site search is the widget **calcms: Seitensuche**. The theme puts it into the header area on the right once; move or remove it there. By default it is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. Outside the header areas the widget shows a search field. A player in a header area is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
+The magnifier for the site search is the widget **calcms: Seitensuche**. The theme puts it into the header area on the right once; move or remove it there. By default it is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. Outside the header the widget shows a search field. A player in the header is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
 
 ### Editing the header
 
-Open **Appearance → Patterns**, then the template part **Kopf** (header). It starts with your logo or site title, the menus of the locations *main menu* and *header right*, and the widgets of the two header areas with their settings. Move, add and align blocks as you like; the calcms widgets (player, search, …) are added with the block **Legacy Widget**, navigation and logo with **Navigation** and **Site Logo**.
+Open **Appearance → Patterns**, then the template part **Kopf** (header). It starts with your logo or site title, the menus of the locations *main menu* and *header right*, and the widgets of the header area with their settings. Move, add and align blocks as you like; the calcms widgets (player, search, …) are added with the block **Legacy Widget**, navigation and logo with **Navigation** and **Site Logo**.
 
 Nothing changes on the website until you save. From then on:
 
