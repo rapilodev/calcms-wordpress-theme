@@ -71,7 +71,7 @@ class Calcms_Radio_Player_Widget extends WP_Widget {
 		}
 		$label = empty( $instance['label'] ) ? 'Live hören' : $instance['label'];
 		$now   = self::running_url( $instance );
-		$header = calcms_radio_in_header( $args );
+		$header = calcms_radio_in_header();
 		echo $args['before_widget'];
 		// der Link im Element bleibt sichtbar, solange kein Skript den Player aufbaut
 		printf(

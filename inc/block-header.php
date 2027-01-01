@@ -1,15 +1,15 @@
 <?php
 /**
  * Kopf als Template-Teil, bearbeitbar im Website-Editor (parts/header.html).
- * Solange er dort nicht gespeichert ist, gilt der Kopf aus header.php mit Menüs und Widget-Bereichen;
+ * Solange er dort nicht gespeichert ist, gilt der Kopf aus header.php mit Logo, Menüs und Lupe;
  * "Zurücksetzen" im Editor führt dorthin zurück.
- * Ausgangsstand im Editor sind die eingerichteten Menüs, das Logo und die Widgets der Kopfbereiche.
+ * Ausgangsstand im Editor sind die eingerichteten Menüs, das Logo und die Seitensuche.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 class Calcms_Radio_Header {
-	// während der Kopf aus dem Template-Teil entsteht: Widgets darin verhalten sich wie in den Kopfbereichen
+	// während der Kopf aus dem Template-Teil entsteht: Widgets darin verhalten sich wie im Kopf
 	public static $rendering = false;
 }
 
@@ -26,8 +26,8 @@ add_filter( 'rest_request_before_callbacks', function ( $response, $handler, $re
 }, 10, 3 );
 
 // steht ein Widget im Kopf?
-function calcms_radio_in_header( $args ) {
-	return Calcms_Radio_Header::$rendering || ( isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' ) );
+function calcms_radio_in_header() {
+	return Calcms_Radio_Header::$rendering;
 }
 
 // HTML des gespeicherten Kopfes, '' wenn er leer gespeichert ist, null solange nichts gespeichert ist
@@ -50,32 +50,13 @@ function calcms_radio_group( $layout, $content ) {
 	);
 }
 
-// die Widgets eines Kopfbereichs als Blöcke, mit ihren Einstellungen
-function calcms_radio_widget_blocks( $area ) {
-	global $wp_widget_factory;
-	$areas  = wp_get_sidebars_widgets();
-	$blocks = '';
-	foreach ( isset( $areas[ $area ] ) ? (array) $areas[ $area ] : array() as $id ) {
-		if ( ! preg_match( '/^(.+)-(\d+)$/', $id, $match ) ) {
-			continue;
-		}
-		$settings = get_option( 'widget_' . $match[1] );
-		if ( ! isset( $settings[ $match[2] ] ) ) {
-			continue;
-		}
-		$instance = $settings[ $match[2] ];
-		if ( 'block' === $match[1] ) {
-			$blocks .= isset( $instance['content'] ) ? $instance['content'] . "\n" : '';
-		} elseif ( $wp_widget_factory->get_widget_object( $match[1] ) ) {
-			// so speichert auch der Block "Legacy-Widget" seine Einstellungen
-			$data    = serialize( $instance );
-			$blocks .= '<!-- wp:legacy-widget ' . wp_json_encode( array(
-				'idBase'   => $match[1],
-				'instance' => array( 'encoded' => base64_encode( $data ), 'hash' => wp_hash( $data ) ),
-			) ) . " /-->\n";
-		}
-	}
-	return $blocks;
+// die Seitensuche als Block "Legacy-Widget" ohne Einstellungen
+function calcms_radio_search_block() {
+	$data = serialize( array() );
+	return '<!-- wp:legacy-widget ' . wp_json_encode( array(
+		'idBase'   => 'calcms_radio_site_search',
+		'instance' => array( 'encoded' => base64_encode( $data ), 'hash' => wp_hash( $data ) ),
+	) ) . " /-->\n";
 }
 
 // ein Menü der alten Menüverwaltung als Navigationsblock
@@ -96,7 +77,7 @@ function calcms_radio_default_header() {
 	$brand   = has_custom_logo() ? "<!-- wp:site-logo /-->\n" : "<!-- wp:site-title {\"level\":0} /-->\n";
 	$left  = $brand . calcms_radio_navigation_block( 'primary', array( 'ariaLabel' => 'Hauptmenü' ) );
 	$right = calcms_radio_navigation_block( 'extra', array( 'ariaLabel' => 'Weitere Links', 'overlayMenu' => 'never' ) )
-		. calcms_radio_widget_blocks( 'header-right' );
+		. calcms_radio_search_block();
 	return calcms_radio_group(
 		array( 'flexWrap' => 'wrap', 'justifyContent' => 'space-between' ),
 		calcms_radio_group( array( 'flexWrap' => 'wrap' ), $left ) . calcms_radio_group( array( 'flexWrap' => 'wrap' ), $right )
@@ -125,12 +106,36 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'block-template-parts' );
 } );
 
+// jedes Widget des Themes als eigener Eintrag im Einfüger, sonst findet ihn die Suche nicht
+function calcms_radio_widget_variations() {
+	global $wp_widget_factory;
+	$script = '';
+	foreach ( $wp_widget_factory->widgets as $widget ) {
+		if ( ! $widget instanceof WP_Widget || 0 !== strpos( get_class( $widget ), 'Calcms_Radio_' ) ) {
+			continue;
+		}
+		$variation = wp_json_encode( array(
+			'name'        => $widget->id_base,
+			'title'       => $widget->name,
+			'description' => isset( $widget->widget_options['description'] ) ? $widget->widget_options['description'] : '',
+			'keywords'    => array( 'calcms', 'widget' ),
+			// ohne die leere Einstellung meldet der Block einen Fehler
+			'attributes'  => array( 'idBase' => $widget->id_base, 'instance' => new stdClass() ),
+			'scope'       => array( 'inserter' ),
+		) );
+		$script .= 'wp.blocks.registerBlockVariation("core/legacy-widget",Object.assign(' . $variation
+			. ',{isActive:function(a){return a.idBase===' . wp_json_encode( $widget->id_base ) . ';}}));';
+	}
+	return $script;
+}
+
 // die Widgets (Player, Suche, …) auch im Website-Editor anbieten
 add_action( 'enqueue_block_editor_assets', function () {
 	$screen = get_current_screen();
 	if ( $screen && 'site-editor' === $screen->id && current_user_can( 'edit_theme_options' ) ) {
 		wp_enqueue_script( 'wp-widgets' );
 		wp_add_inline_script( 'wp-widgets', 'wp.widgets.registerLegacyWidgetBlock();' );
+		wp_add_inline_script( 'wp-widgets', calcms_radio_widget_variations() );
 		wp_enqueue_style( 'wp-widgets' );
 	}
 } );

@@ -1,7 +1,7 @@
 <?php
 /**
  * Widget "calcms: Seitensuche": die WordPress-Suche nach Beiträgen und Seiten.
- * In den Kopfbereichen eine Lupe, die das Suchfeld unter dem Kopf öffnet, sonst gleich das Suchfeld.
+ * Im Kopf eine Lupe, die das Suchfeld unter dem Kopf öffnet, sonst gleich das Suchfeld.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +22,7 @@ class Calcms_Radio_Site_Search_Widget extends WP_Widget {
 	}
 
 	public function widget( $args, $instance ) {
-		$header = calcms_radio_in_header( $args );
+		$header = calcms_radio_in_header();
 		if ( ! $this->visible( $instance ) || ( $header && self::$toggle ) ) {
 			return;
 		}
@@ -31,13 +31,7 @@ class Calcms_Radio_Site_Search_Widget extends WP_Widget {
 			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
 		if ( $header ) {
-			self::$toggle = true;
-			?>
-			<button type="button" class="search-toggle" aria-expanded="false" aria-controls="header-search">
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-				<span class="screen-reader-text">Suche</span>
-			</button>
-			<?php
+			calcms_radio_search_toggle();
 		} else {
 			get_search_form();
 		}
@@ -60,22 +54,26 @@ class Calcms_Radio_Site_Search_Widget extends WP_Widget {
 	}
 }
 
-// die Lupe war bisher fest im Kopf: einmalig als Widget dorthin setzen; wer sie entfernt, bekommt sie nicht wieder
+// der Knopf mit der Lupe; header.php gibt dann das Suchfeld dazu aus
+function calcms_radio_search_toggle() {
+	Calcms_Radio_Site_Search_Widget::$toggle = true;
+	?>
+	<button type="button" class="search-toggle" aria-expanded="false" aria-controls="header-search">
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+		<span class="screen-reader-text">Suche</span>
+	</button>
+	<?php
+}
+
+// die Lupe stand als Widget im entfallenen Kopfbereich: dort herausnehmen, sonst landet sie in der Seitenleiste
 add_action( 'wp_loaded', function () {
-	if ( get_option( 'calcms_radio_site_search_added' ) ) {
+	$areas = wp_get_sidebars_widgets();
+	if ( empty( $areas['header-right'] ) ) {
 		return;
 	}
-	update_option( 'calcms_radio_site_search_added', 1 );
-	$areas = wp_get_sidebars_widgets();
-	foreach ( $areas as $widgets ) {
-		if ( preg_grep( '/^calcms_radio_site_search-\d+$/', (array) $widgets ) ) {
-			return;
-		}
+	$others = preg_grep( '/^calcms_radio_site_search-\d+$/', (array) $areas['header-right'], PREG_GREP_INVERT );
+	if ( count( $others ) < count( $areas['header-right'] ) ) {
+		$areas['header-right'] = array_values( $others );
+		wp_set_sidebars_widgets( $areas );
 	}
-	$settings = (array) get_option( 'widget_calcms_radio_site_search', array() );
-	$settings[2] = array();
-	$settings['_multiwidget'] = 1;
-	update_option( 'widget_calcms_radio_site_search', $settings );
-	$areas['header-right'] = array_merge( isset( $areas['header-right'] ) ? (array) $areas['header-right'] : array(), array( 'calcms_radio_site_search-2' ) );
-	wp_set_sidebars_widgets( $areas );
 } );

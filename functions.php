@@ -48,17 +48,7 @@ require_once get_template_directory() . '/inc/class-calcms-widget.php';
 require_once get_template_directory() . '/inc/class-site-search-widget.php';
 require_once get_template_directory() . '/inc/setup.php';
 
-// Widget-Bereich im Kopf, z. B. für den Audio-Stream-Player
-function calcms_radio_header_widgets() {
-	register_sidebar( array(
-		'name'          => 'Kopf: ganz rechts',
-		'id'            => 'header-right',
-		'description'   => 'Gilt, solange der Kopf nicht im Website-Editor gespeichert ist.',
-		'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
-		'after_widget'  => '</div>',
-		'before_title'  => '<h2 class="screen-reader-text">',
-		'after_title'   => '</h2>',
-	) );
+function calcms_radio_register_widgets() {
 	register_widget( 'Calcms_Radio_Player_Widget' );
 	register_widget( 'Calcms_Radio_Search_Widget' );
 	register_widget( 'Calcms_Radio_List_Widget' );
@@ -68,7 +58,7 @@ function calcms_radio_header_widgets() {
 	register_widget( 'Calcms_Radio_Now_Widget' );
 	register_widget( 'Calcms_Radio_Site_Search_Widget' );
 }
-add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
+add_action( 'widgets_init', 'calcms_radio_register_widgets', 11 );
 
 // Zeigt das HTML etwas an? Text oder ein Element, das für sich sichtbar ist (auch die calcms-Tags)
 function calcms_radio_filled( $html ) {
@@ -103,16 +93,6 @@ function calcms_radio_menu( $location, $depth ) {
 		return '';
 	}
 	return (string) wp_nav_menu( array( 'theme_location' => $location, 'container' => false, 'depth' => $depth, 'echo' => false, 'fallback_cb' => false ) );
-}
-
-// Bereich nur ausgeben, wenn die Widgets darin auch etwas anzeigen
-function calcms_radio_area( $id, $class ) {
-	ob_start();
-	dynamic_sidebar( $id );
-	$html = trim( ob_get_clean() );
-	if ( calcms_radio_filled( $html ) ) {
-		printf( '<div class="%s">%s</div>', esc_attr( $class ), $html );
-	}
 }
 
 // Adresse => Titel der veröffentlichten Seiten für Impressum und Datenschutz

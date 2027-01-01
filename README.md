@@ -64,21 +64,22 @@ Widget areas for players:
 
 | Area | Position |
 |---|---|
-| Kopf: ganz rechts | Far right in the header |
 | Seitenleiste | Sidebar |
 | Angeheftet | Above the posts on the front page |
 
+For a player in the header, edit the header (see below) and insert **calcms: Audio-Stream-Player**.
+
 ### Header and footer
 
-The magnifier for the site search is the widget **calcms: Seitensuche**. The theme puts it into the header area on the right once; move or remove it there. By default it is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. Outside the header the widget shows a search field. A player in the header is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
+The magnifier on the right of the header opens the site search. It is not shown on the programme page and `/calcms/`, so that it is not mistaken for the search for shows. The widget **calcms: Seitensuche** is the magnifier in an edited header and a search field elsewhere. A player in the header is a white button with a broadcast icon and its label. Without a footer menu the footer links the pages with the address `impressum` and `datenschutz` (or the privacy page set in WordPress).
 
 ### Editing the header
 
-Open **Appearance → Patterns**, then the template part **Kopf** (header). It starts with your logo or site title, the menus of the locations *main menu* and *header right*, and the widgets of the header area with their settings. Move, add and align blocks as you like; the calcms widgets (player, search, …) are added with the block **Legacy Widget**, navigation and logo with **Navigation** and **Site Logo**.
+Open **Appearance → Patterns**, then the template part **Kopf** (header). It starts with your logo or site title, the menus of the locations *main menu* and *header right*, and the site search. Move, add and align blocks as you like; the calcms widgets (player, search, …) are found in the block inserter when searching for **calcms**, navigation and logo with **Navigation** and **Site Logo**.
 
 Nothing changes on the website until you save. From then on:
 
-- The header comes from this template part. The widget areas *Kopf: …* and the menu locations no longer affect it: edit menus in the Navigation block and widgets in the template part.
+- The header comes from this template part. The menu locations no longer affect it: edit menus in the Navigation block and widgets in the template part.
 - The Navigation block collapses into its own menu button below 600 pixels.
 - A logo width set in the Site Logo block applies; without it, the logo height from the site identity applies.
 

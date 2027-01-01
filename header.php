@@ -51,7 +51,10 @@ $calcms_header = calcms_radio_block_header();
 			</button>
 		<?php endif; ?>
 
-		<?php calcms_radio_area( 'header-right', 'header-area header-area-right' ); ?>
+		<?php // die Lupe für die Seitensuche; auf der Programmseite sucht die Sendungssuche ?>
+		<?php if ( ! calcms_radio_is_schedule() ) : ?>
+			<div class="header-tools"><?php calcms_radio_search_toggle(); ?></div>
+		<?php endif; ?>
 	<?php endif; ?>
 
 	<?php if ( Calcms_Radio_Site_Search_Widget::$toggle ) : ?>

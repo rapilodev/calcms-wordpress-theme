@@ -1,7 +1,7 @@
 <?php
 /**
  * Bedienung im Backend: Seite "Design → calcms-radio" mit allen Einstellungen, Einrichten der Programmseite
- * und Hinweise, wenn Menüs oder Widget-Bereiche nicht wirken, weil Kopf oder Fuß im Editor gespeichert sind.
+ * und Hinweise, wenn Menüs nicht wirken, weil Kopf oder Fuß im Editor gespeichert sind.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,9 +22,8 @@ function calcms_radio_editor_url( $slug ) {
 	return admin_url( 'site-editor.php?postType=wp_template_part&postId=' . rawurlencode( get_stylesheet() . '//' . $slug ) . '&canvas=edit' );
 }
 
-// Hinweis direkt dort, wo sonst wirkungslos geändert würde: an den Menüpositionen und Widget-Bereichen
+// Hinweis direkt dort, wo sonst wirkungslos geändert würde: an den Menüpositionen
 add_action( 'init', function () {
-	global $wp_registered_sidebars;
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
@@ -33,11 +32,6 @@ add_action( 'init', function () {
 			'primary' => 'Hauptmenü (wirkt nicht: Kopf wird im Editor gestaltet)',
 			'extra'   => 'Kopf rechts (wirkt nicht: Kopf wird im Editor gestaltet)',
 		) );
-		if ( isset( $wp_registered_sidebars['header-right'] ) ) {
-			// der Widget-Editor zeigt ohne Aufklappen nur den Namen
-			$wp_registered_sidebars['header-right']['name']       .= ' (wirkt nicht)';
-			$wp_registered_sidebars['header-right']['description'] = 'Wirkt nicht: Der Kopf ist im Editor gespeichert. Ändern unter Design → Vorlagen → Kopf, oder dort zurücksetzen.';
-		}
 	}
 	if ( calcms_radio_is_saved( 'footer' ) ) {
 		register_nav_menus( array( 'footer' => 'Fußzeile (wirkt nicht: Fuß wird im Editor gestaltet)' ) );
@@ -159,17 +153,24 @@ function calcms_radio_admin_page() {
 	$custom = function ( $type, $id ) {
 		return admin_url( 'customize.php?autofocus[' . $type . ']=' . $id );
 	};
+	// bei gespeichertem Kopf wird das Logo dort gewählt; Höhe und Nachtmodus bleiben Einstellungen
+	$identity = $custom( 'section', 'title_tagline' );
+	$logo     = $header
+		? array(
+			array( 'Logo', ( has_custom_logo() ? 'Logo gewählt' : 'kein Logo' ) . ', im Kopf-Editor (Block „Website-Logo“)', calcms_radio_editor_url( 'header' ) ),
+			array( 'Logohöhe, Nachtmodus und Titel', 'Einstellungen', $identity ),
+		)
+		: array( array( 'Logo und Titel', has_custom_logo() ? 'Logo gewählt' : 'Titel als Text', $identity ) );
 	// Bezeichnung, Stand, Link
-	$rows = array(
-		array( 'Logo und Titel', has_custom_logo() ? 'Logo gewählt' : 'Titel als Text', $custom( 'section', 'title_tagline' ) ),
+	$rows = array_merge( $logo, array(
 		array( 'Akzentfarbe', get_theme_mod( 'calcms_radio_accent', '' ) ? 'eigene Farbe' : 'Farbe des Themes', $custom( 'section', 'colors' ) ),
 		array( 'Programmseite', $page ? get_the_title( $page ) : 'noch keine', $custom( 'section', 'calcms_radio' ) ),
-		array( 'Kopf', $header ? 'im Editor gestaltet (Menüs und Kopf-Widgets wirken nicht)' : 'automatisch aus Menüs und Widgets', calcms_radio_editor_url( 'header' ) ),
+		array( 'Kopf', $header ? 'im Editor gestaltet (Menüs wirken nicht)' : 'automatisch aus Logo und Menüs', calcms_radio_editor_url( 'header' ) ),
 		array( 'Fuß', $footer ? 'im Editor gestaltet (Fußzeilen-Menü wirkt nicht)' : 'automatisch', calcms_radio_editor_url( 'footer' ) ),
 		array( 'Menüs', $header ? 'wirken nicht im Kopf' : 'Hauptmenü, Kopf rechts, Fußzeile', admin_url( 'nav-menus.php' ) ),
-		array( 'Widgets und Stream-Player', 'Seitenleiste, Kopf, Angeheftet', admin_url( 'widgets.php' ) ),
+		array( 'Widgets und Stream-Player', 'Seitenleiste, Angeheftet', admin_url( 'widgets.php' ) ),
 		array( 'calcms-Farben (erweitert)', 'nur bei Bedarf', $custom( 'panel', 'calcms_radio_colors' ) ),
-	);
+	) );
 	echo '<div class="wrap"><h1>calcms-radio</h1>';
 	if ( $done ) {
 		echo '<div class="notice notice-success"><p>' . implode( '<br>', array_map( 'esc_html', $done ) ) . '</p></div>';

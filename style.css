@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.33
+Version:           1.7.36
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -183,18 +183,16 @@ button, input[type="submit"] {
 .main-navigation li:hover > .sub-menu,
 .main-navigation li:focus-within > .sub-menu { display: flex; }
 
-.header-area { display: flex; flex-wrap: wrap; gap: .5rem; }
-.header-area-right { align-items: center; gap: .5rem 1.5rem; }
 .player-shortcode { margin: 1em 0; }
 .player-shortcode, .widget calcms-audio-player { max-width: 100%; }
 calcms-audio-player::part(button) { text-transform: uppercase; }
 /* im Kopf braucht die Sendungsanzeige eine Breite */
-:is(.header-area, .is-block-header) calcms-audio-player[now-url] { width: 18rem; }
+.is-block-header calcms-audio-player[now-url] { width: 18rem; }
 /* die Leiste braucht fuer Zeiten und Fortschritt mehr Platz */
-/* 100% ginge hier ins Leere: der Widget-Bereich im Kopf richtet sich nach dem Player */
-:is(.header-area, .is-block-header) calcms-audio-player[bar] { width: min(32rem, calc(100vw - 4rem)); }
+/* 100% ginge hier ins Leere: im Kopf richtet sich der Rahmen nach dem Player */
+.is-block-header calcms-audio-player[bar] { width: min(32rem, calc(100vw - 4rem)); }
 /* im Kopf ein weisser, umrandeter Knopf ohne den Link zur Stream-Adresse */
-.header-area-right { order: 1; margin-left: auto; }
+.header-tools { order: 1; margin-left: auto; }
 /* im Kopf wie eingegeben geschrieben, sonst wuerde aus MHz "MHZ" */
 :is(.site-header, .is-block-header) calcms-audio-player::part(button) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); text-transform: none; }
 :is(.site-header, .is-block-header) calcms-audio-player::part(link) { display: none; }
@@ -318,10 +316,9 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 }
 @media (max-width: 800px) {
     .site-header { padding: .75rem 1rem; gap: .5rem; }
-    :is(.header-area, .is-block-header) calcms-audio-player::part(button) { padding: .4rem .6rem; }
+    .is-block-header calcms-audio-player::part(button) { padding: .4rem .6rem; }
     /* Player, Lupe und Menüknopf bleiben in einer Zeile */
-    :is(.header-area, .is-block-header) calcms-audio-player[now-url] { width: min(18rem, calc(100vw - 7rem)); }
-    .header-area-right { gap: .5rem; }
+    .is-block-header calcms-audio-player[now-url] { width: min(18rem, calc(100vw - 7rem)); }
     .site-branding .custom-logo, .wp-block-site-logo.is-default-size .custom-logo { height: calc(var(--logo-height, 36px) * .9); }
     .menu-toggle { display: inline-block; }
     .js .main-navigation { display: none; }
