@@ -41,6 +41,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 require_once get_template_directory() . '/inc/visibility.php';
 require_once get_template_directory() . '/inc/virtual-page.php';
 require_once get_template_directory() . '/inc/block-header.php';
+require_once get_template_directory() . '/inc/block-footer.php';
 require_once get_template_directory() . '/inc/svg-upload.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
@@ -74,12 +75,47 @@ function calcms_radio_header_widgets() {
 }
 add_action( 'widgets_init', 'calcms_radio_header_widgets', 11 );
 
+// Zeigt das HTML etwas an? Text oder ein Element, das für sich sichtbar ist (auch die calcms-Tags)
+function calcms_radio_filled( $html ) {
+	$html = (string) preg_replace( '#<!--.*?-->|<(script|style)\b.*?</\1>#is', '', (string) $html );
+	if ( preg_match( '#<(img|svg|picture|video|audio|iframe|object|embed|canvas|input|select|textarea|button|hr|[a-z]+-[a-z0-9-]+)\b#i', $html ) ) {
+		return true;
+	}
+	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	return '' !== preg_replace( '/[\s\x{00a0}]+/u', '', $text );
+}
+
+// Hat ein fremdes Widget Inhalt? Eine Überschrift allein zählt nicht.
+// Die Widgets des Themes entscheiden das selbst und dürfen nicht zur Probe laufen.
+function calcms_radio_widget_filled( $widget, $instance, $args ) {
+	if ( 0 === strpos( get_class( $widget ), 'Calcms_Radio_' ) ) {
+		return true;
+	}
+	$args = array_merge( $args, array( 'before_widget' => '', 'after_widget' => '', 'before_title' => '<!--title', 'after_title' => 'title-->' ) );
+	ob_start();
+	$widget->widget( $args, $instance );
+	return calcms_radio_filled( ob_get_clean() );
+}
+
+// leere Widgets samt Rahmen und Überschrift weglassen, in allen Bereichen
+add_filter( 'widget_display_callback', function ( $instance, $widget, $args ) {
+	return false === $instance || calcms_radio_widget_filled( $widget, $instance, $args ) ? $instance : false;
+}, 99, 3 );
+
+// die Einträge eines Menüs, '' wenn keines zugewiesen oder es leer ist
+function calcms_radio_menu( $location, $depth ) {
+	if ( ! has_nav_menu( $location ) ) {
+		return '';
+	}
+	return (string) wp_nav_menu( array( 'theme_location' => $location, 'container' => false, 'depth' => $depth, 'echo' => false, 'fallback_cb' => false ) );
+}
+
 // Bereich nur ausgeben, wenn die Widgets darin auch etwas anzeigen
 function calcms_radio_area( $id, $class ) {
 	ob_start();
 	dynamic_sidebar( $id );
 	$html = trim( ob_get_clean() );
-	if ( '' !== $html ) {
+	if ( calcms_radio_filled( $html ) ) {
 		printf( '<div class="%s">%s</div>', esc_attr( $class ), $html );
 	}
 }
@@ -94,7 +130,7 @@ function calcms_radio_legal_links() {
 	);
 	$links = array();
 	foreach ( $pages as $page ) {
-		if ( $page && 'publish' === $page->post_status ) {
+		if ( $page && 'publish' === $page->post_status && '' !== get_the_title( $page ) ) {
 			$links[ get_permalink( $page ) ] = get_the_title( $page );
 		}
 	}

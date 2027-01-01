@@ -81,6 +81,14 @@ Nothing changes on the website until you save. From then on:
 
 **Reset** in the editor (menu ⋮ of the template part) brings back the header with menus and widget areas. The template part belongs to the installed theme folder.
 
+### Editing the footer
+
+Open **Appearance → Patterns**, then the template part **Fuß** (footer). It starts with the site title, the tagline and the menu of the location *footer*; without such a menu, with links to the imprint and privacy pages. Change it like any blocks and save. From then on:
+
+- The footer comes from this template part. The menu location *footer* and the automatic imprint and privacy links no longer affect it: new or renamed pages have to be added in the Navigation block.
+
+To have no footer at all, delete all blocks and save. **Reset** in the editor (menu ⋮ of the template part) brings back the automatic footer. The header works the same way.
+
 ### Logo
 
 Choose the image and its height (16 to 160 pixels, default 36) under **Appearance → Customize → Site Identity**. The width follows from the image; on narrow screens the logo is slightly smaller. When WordPress offers to crop an SVG, choose **Skip cropping**.

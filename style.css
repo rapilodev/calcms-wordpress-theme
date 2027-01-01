@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.26
+Version:           1.7.29
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -237,7 +237,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .is-block-header .wp-block-navigation__responsive-container.is-menu-open { padding: 1rem 1.25rem; }
 /* unter 600px klappt der Navigationsblock ein: dann fließen die Zeilen zusammen, der Menüknopf steht am Ende */
 @media (max-width: 599px) {
-    .is-block-header > .wp-block-group > .wp-block-group:not(.is-vertical) { display: contents; }
+    .is-block-header > .wp-block-group.is-layout-flex:not(.is-vertical) > .wp-block-group:not(.is-vertical) { display: contents; }
     .is-block-header .wp-block-group.is-layout-flex { gap: .5rem; }
     .is-block-header .widget_calcms_radio_player { flex: 1 1 calc(100% - 7rem); min-width: 0; }
     .is-block-header .widget_calcms_radio_player calcms-audio-player { width: 100%; }
@@ -304,6 +304,10 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: 0; padding: 0; list-style: none; }
 .site-footer a { color: var(--muted); }
 .site-footer li + li::before { content: "·"; margin-right: .6rem; }
+.is-block-footer > * { flex: 1 1 100%; min-width: 0; margin: 0; }
+.footer-inner { color: var(--muted); font-size: .8rem; }
+.footer-inner a { color: var(--muted); }
+.footer-inner :is(p, .wp-block-site-title, .wp-block-site-tagline) { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
 
 /* ---------- Schmale Bildschirme ---------- */
 @media (max-width: 1100px) {

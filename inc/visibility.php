@@ -84,12 +84,19 @@ function calcms_radio_has_sidebar() {
 		}
 		$callback = $wp_registered_widgets[ $id ]['callback'];
 		$widget   = is_array( $callback ) ? $callback[0] : null;
-		if ( ! $widget instanceof WP_Widget || ! method_exists( $widget, 'visible' ) ) {
+		if ( ! $widget instanceof WP_Widget ) {
 			return true;
 		}
 		$settings = $widget->get_settings();
 		$number   = $wp_registered_widgets[ $id ]['params'][0]['number'];
-		if ( $widget->visible( isset( $settings[ $number ] ) ? $settings[ $number ] : array() ) ) {
+		$instance = isset( $settings[ $number ] ) ? $settings[ $number ] : array();
+		if ( method_exists( $widget, 'visible' ) ) {
+			$shown = $widget->visible( $instance );
+		} else {
+			$widget->_set( $number );
+			$shown = calcms_radio_widget_filled( $widget, $instance, array( 'id' => 'sidebar-1', 'widget_id' => $id ) );
+		}
+		if ( $shown ) {
 			return true;
 		}
 	}

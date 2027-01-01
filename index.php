@@ -11,9 +11,11 @@
 	<?php while ( have_posts() ) : the_post(); ?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 			<header class="entry-header">
-				<h2 class="entry-title"><a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title(); ?></a></h2>
+				<?php if ( '' !== get_the_title() ) : ?>
+					<h2 class="entry-title"><a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title(); ?></a></h2>
+				<?php endif; ?>
 				<?php if ( 'post' === get_post_type() && ! is_sticky() ) : ?>
-					<div class="entry-meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></div>
+					<div class="entry-meta"><?php // ohne Titel führt das Datum zum Beitrag ?><?php if ( '' === get_the_title() ) : ?><a href="<?php the_permalink(); ?>" rel="bookmark"><?php endif; ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time><?php if ( '' === get_the_title() ) : ?></a><?php endif; ?></div>
 				<?php endif; ?>
 			</header>
 			<div class="entry-content">

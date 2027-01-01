@@ -30,16 +30,16 @@ function calcms_radio_in_header( $args ) {
 	return Calcms_Radio_Header::$rendering || ( isset( $args['id'] ) && 0 === strpos( $args['id'], 'header-' ) );
 }
 
-// HTML des gespeicherten Kopfes, sonst ''
+// HTML des gespeicherten Kopfes, '' wenn er leer gespeichert ist, null solange nichts gespeichert ist
 function calcms_radio_block_header() {
 	$part = get_block_template( get_stylesheet() . '//header', 'wp_template_part' );
-	if ( ! $part || 'custom' !== $part->source || '' === trim( $part->content ) ) {
-		return '';
+	if ( ! $part || 'custom' !== $part->source ) {
+		return null;
 	}
 	Calcms_Radio_Header::$rendering = true;
 	$html = do_shortcode( do_blocks( $part->content ) );
 	Calcms_Radio_Header::$rendering = false;
-	return $html;
+	return calcms_radio_filled( $html ) ? $html : '';
 }
 
 function calcms_radio_group( $layout, $content ) {
