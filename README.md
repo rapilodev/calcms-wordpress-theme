@@ -35,6 +35,8 @@ Activate **calcms-radio** under **Appearance → Themes**, then assign menus, wi
 
 ## Setup
 
+**Appearance → calcms-radio** lists all settings with links. Its button **Programmseite einrichten** creates what is missing: the page "Programm" with the schedule list (shortcode `[calcms_programm]`), search, calendar and upcoming shows in the sidebar, and a main menu if there is none.
+
 Everything here is optional. What is not configured does not appear.
 
 | Where | What |
@@ -43,7 +45,8 @@ Everything here is optional. What is not configured does not appear.
 | Appearance → Menus | Locations: main menu, header right (e.g. an "English" link), footer |
 | Appearance → Widgets → Seitenleiste | Calendar, upcoming shows, comments, search, running show |
 | Appearance → Widgets → Angeheftet | Content pinned above the posts on the front page (any blocks) |
-| Appearance → Customize → calcms-Farben (hell / dunkel) | Colours of the calcms components, separately for light and dark mode. Empty follows the theme. The player button in the header keeps the theme colours |
+| Appearance → Customize → Colors | One accent colour for links, highlights and calcms, light and dark |
+| Appearance → Customize → calcms-Farben (erweitert) | Colours of the calcms components, separately for light and dark mode. Empty follows the theme. The player button in the header keeps the theme colours |
 | Appearance → Customize → Site Identity | Logo, and whether to invert it in dark mode (on by default). Without a logo the site title is shown |
 | Appearance → Widgets → calcms: Audio-Stream-Player | Stream players (see below) |
 
@@ -134,6 +137,7 @@ Colours and font of the calcms parts follow the theme through the `--calcms-*` v
 | `header.php`, `footer.php`, `sidebar.php` | Page frame |
 | `parts/header.html`, `inc/block-header.php` | Header as a template part for the site editor |
 | `inc/svg-upload.php` | SVG uploads |
+| `inc/setup.php` | Settings page, setting up the programme page, notes on menus and widget areas |
 | `index.php`, `singular.php`, `404.php`, `comments.php`, `pinned.php` | Templates |
 | `assets/js/theme.js` | Menu and search toggle |
 | `assets/fonts/` | Inter (SIL Open Font License 1.1) |

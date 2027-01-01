@@ -46,6 +46,7 @@ require_once get_template_directory() . '/inc/svg-upload.php';
 require_once get_template_directory() . '/inc/class-audio-player-widget.php';
 require_once get_template_directory() . '/inc/class-calcms-widget.php';
 require_once get_template_directory() . '/inc/class-site-search-widget.php';
+require_once get_template_directory() . '/inc/setup.php';
 
 // Widget-Bereiche im Kopf, z. B. für den Audio-Stream-Player
 function calcms_radio_header_widgets() {
@@ -193,12 +194,54 @@ const CALCMS_RADIO_COLORS = array(
 	'live'        => 'LIVE-Markierung',
 );
 
+// eine Akzentfarbe für das ganze Theme
 add_action( 'customize_register', function ( $wp_customize ) {
+	$wp_customize->add_setting( 'calcms_radio_accent', array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
+	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'calcms_radio_accent', array(
+		'section'     => 'colors',
+		'label'       => 'Akzentfarbe',
+		'description' => 'Für Links, Hervorhebungen und calcms, hell wie dunkel. Lesbare Abstufungen entstehen von selbst.',
+	) ) );
+} );
+
+// Helligkeit 0 (schwarz) bis 1 (weiß) nach WCAG
+function calcms_radio_luminance( $color ) {
+	$hex = ltrim( $color, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	$sum = 0;
+	foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+		$value = hexdec( substr( $hex, 2 * $i, 2 ) ) / 255;
+		$sum  += $weight * ( $value <= 0.04045 ? $value / 12.92 : pow( ( $value + 0.055 ) / 1.055, 2.4 ) );
+	}
+	return $sum;
+}
+
+// Akzent, Schrift darauf und Linkfarbe je Modus: helle Farben werden für Links abgedunkelt, im Dunkeln aufgehellt
+function calcms_radio_accent_css() {
+	$color = sanitize_hex_color( get_theme_mod( 'calcms_radio_accent', '' ) );
+	if ( ! $color ) {
+		return '';
+	}
+	$light = calcms_radio_luminance( $color );
+	$link  = $light > 0.18 ? 'color-mix(in srgb, ' . $color . ' 45%, #000)' : $color;
+	$on    = $light > 0.18 ? '#000' : '#fff';
+	return ':root { --accent: ' . $color . '; --accent-text: ' . $on . '; --link: ' . $link . '; }'
+		. '@media (prefers-color-scheme: dark) { :root { --link: color-mix(in srgb, ' . $color . ' 40%, #fff); } }';
+}
+
+add_action( 'customize_register', function ( $wp_customize ) {
+	$wp_customize->add_panel( 'calcms_radio_colors', array(
+		'title'       => 'calcms-Farben (erweitert)',
+		'priority'    => 91,
+		'description' => 'Nur nötig, wenn einzelne Teile der calcms-Bausteine anders aussehen sollen als die Akzentfarbe vorgibt.',
+	) );
 	foreach ( array( 'light' => 'hell', 'dark' => 'dunkel' ) as $mode => $name ) {
 		$section = 'calcms_radio_colors_' . $mode;
 		$wp_customize->add_section( $section, array(
 			'title'       => 'calcms-Farben (' . $name . ')',
-			'priority'    => 91,
+			'panel'       => 'calcms_radio_colors',
 			'description' => 'Ohne Auswahl gilt die Farbe des Themes bzw. von calcms.',
 		) );
 		foreach ( CALCMS_RADIO_COLORS as $key => $label ) {
@@ -237,7 +280,7 @@ function calcms_radio_assets() {
 	wp_enqueue_style( 'calcms', '/agenda/css/calcms.css', array(), calcms_radio_version( $root . '/agenda/css/calcms.css' ) );
 	wp_enqueue_style( 'calcms-radio', get_stylesheet_uri(), array( 'calcms' ), calcms_radio_version( $dir . '/style.css' ) );
 	wp_add_inline_style( 'calcms-radio', ':root { --logo-height: ' . calcms_radio_logo_height() . 'px; }' );
-	wp_add_inline_style( 'calcms-radio', calcms_radio_color_css() );
+	wp_add_inline_style( 'calcms-radio', calcms_radio_accent_css() . calcms_radio_color_css() );
 
 	wp_enqueue_script( 'calcms-player', '/agenda/js/calcms-player.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-player.js' ), true );
 	wp_enqueue_script( 'calcms-widgets', '/agenda/js/calcms-widgets.js', array(), calcms_radio_version( $root . '/agenda/js/calcms-widgets.js' ), true );
