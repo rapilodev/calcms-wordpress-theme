@@ -111,7 +111,7 @@ The theme contains no CSS for the inside of calcms components: it sets the `--ca
 
 The title is optional. Each widget is shown once per page.
 
-**Where widgets appear.** Each calcms widget has the setting **Anzeigen auf** (show on): all pages, programme page only, all but the programme page, or selected pages. Without a setting, Programmliste and Jetzt läuft appear on all pages, the others on the programme page only. The sidebar column is left out on pages where none of its widgets appear.
+**Where widgets appear.** Each calcms widget has the setting **Anzeigen auf** (show on): all pages, programme page only, all but the programme page, or selected pages (the front page has its own entry, also when it shows the latest posts). Without a setting, Programmliste and Jetzt läuft appear on all pages, the others on the programme page only. The sidebar column is left out on pages where none of its widgets appear.
 
 **Programme page.** Choose it under **Appearance → Customize → calcms**. Without a choice it is the page titled "Programm".
 

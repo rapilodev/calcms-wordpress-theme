@@ -38,8 +38,16 @@ trait Calcms_Radio_Visibility {
 			return true;
 		}
 		if ( 'selected' === $show ) {
+			if ( ! empty( $instance['front'] ) && is_front_page() ) {
+				return true;
+			}
 			// is_page() mit leerer Liste träfe jede Seite
-			return ! empty( $instance['pages'] ) && is_page( $instance['pages'] );
+			if ( empty( $instance['pages'] ) ) {
+				return false;
+			}
+			// die Beitragsseite gilt für WordPress nicht als is_page()
+			$posts = (int) get_option( 'page_for_posts' );
+			return is_page( $instance['pages'] ) || ( $posts && is_home() && ! is_front_page() && in_array( $posts, $instance['pages'], true ) );
 		}
 		return 'other' === $show ? ! calcms_radio_is_schedule() : calcms_radio_is_schedule();
 	}
@@ -53,6 +61,12 @@ trait Calcms_Radio_Visibility {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $value ), selected( $show, $value, false ), esc_html( $label ) );
 		}
 		echo '</select></p><fieldset style="max-height:10em;overflow:auto;margin-bottom:1em"><legend>Ausgewählte Seiten</legend>';
+		// eigener Eintrag: zeigt die Startseite die neuesten Beiträge, gibt es dafür keine Seite
+		printf(
+			'<label style="display:block"><input type="checkbox" name="%s" value="1"%s> Startseite</label>',
+			esc_attr( $this->get_field_name( 'front' ) ),
+			checked( ! empty( $instance['front'] ), true, false )
+		);
 		foreach ( get_pages() as $page ) {
 			printf(
 				'<label style="display:block"><input type="checkbox" name="%s[]" value="%d"%s> %s</label>',
@@ -69,6 +83,7 @@ trait Calcms_Radio_Visibility {
 		$show = isset( $new_instance['show'] ) ? $new_instance['show'] : '';
 		return array(
 			'show'  => in_array( $show, array( 'all', 'schedule', 'other', 'selected' ), true ) ? $show : $this->default_show,
+			'front' => empty( $new_instance['front'] ) ? 0 : 1,
 			'pages' => array_values( array_filter( array_map( 'absint', isset( $new_instance['pages'] ) ? (array) $new_instance['pages'] : array() ) ) ),
 		);
 	}
