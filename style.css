@@ -2,7 +2,7 @@
 Theme Name:        calcms-radio
 Description:       Eigenständiges, schlankes Radio-Theme mit calcms-Programmplan und Audio-Stream-Playern.
 Author:            Milan Chrobok
-Version:           1.7.37
+Version:           1.7.39
 Requires at least: 6.4
 Requires PHP:      7.4
 License:           GNU General Public License v3 or later
@@ -97,7 +97,7 @@ a:hover { text-decoration: underline; }
 .main-navigation a:hover, a.page-numbers:hover, button:hover, input[type="submit"]:hover { background: var(--hover); }
 .main-navigation a:active, a.page-numbers:active, button:active, input[type="submit"]:active { background: var(--press); }
 input:not([type="submit"]):hover, select:hover, textarea:hover { border-color: var(--link); }
-h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { clear: both; line-height: 1.25; text-wrap: balance; }
 button, input, select, textarea { font: inherit; color: inherit; }
 input, select, textarea {
     background: var(--bg);
@@ -154,7 +154,7 @@ button, input[type="submit"] {
 .custom-logo { display: block; object-fit: contain; object-position: left; }
 /* die Höhe aus "Website-Identität"; im Logo-Block gilt stattdessen eine dort eingestellte Breite */
 .site-branding .custom-logo, .wp-block-site-logo.is-default-size .custom-logo { width: auto; height: var(--logo-height, 36px); }
-.site-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+.site-title { font-size: 1.75rem; font-weight: 700; color: var(--text); }
 
 .main-navigation { margin-right: auto; }
 .main-navigation ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; }
@@ -218,7 +218,7 @@ calcms-audio-player:not(:defined) > a { font-weight: 600; }
 .site-header.is-block-header { display: block; }
 :is(.is-block-header, .editor-styles-wrapper) .wp-block-group.is-layout-flex { gap: .5rem 1.5rem; }
 :is(.is-block-header, .editor-styles-wrapper) .widget { margin: 0; padding: 0; border: 0; }
-:is(.is-block-header, .editor-styles-wrapper) .wp-block-site-title { margin: 0; font-size: 1.4rem; font-weight: 700; }
+:is(.is-block-header, .editor-styles-wrapper) .wp-block-site-title { margin: 0; font-size: 1.75rem; font-weight: 700; }
 :is(.is-block-header, .editor-styles-wrapper) .wp-block-site-title a { color: var(--text); }
 :is(.is-block-header, .editor-styles-wrapper) .wp-block-site-logo { margin: 0; line-height: 0; }
 .is-block-header .header-search { margin-top: .75rem; }
